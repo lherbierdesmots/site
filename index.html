@@ -187,6 +187,11 @@ border-radius:14px 4px 18px 6px/6px 16px 5px 14px;box-shadow:inset 0 0 38px rgba
 .r-meth li{counter-increment:m;display:flex;gap:12px;align-items:center;background:rgba(255,250,236,.5);border:1px solid rgba(138,90,43,.32);border-radius:4px 7px 3px 6px;padding:10px 12px;font-size:16px}
 .r-meth li::before{content:counter(m);flex:none;width:34px;height:34px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 38% 32%,#B8434A,#7E1F27 62%,#5E141B);color:#F0D7B6;display:grid;place-items:center;font:italic 20px "IM Fell English",Georgia,serif;box-shadow:0 2px 3px rgba(0,0,0,.3)}
 @media(prefers-reduced-motion:reduce){.r-carte,.r-sens p{transform:none!important}}
+.gn-ex{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:8px 0 4px}
+.gm{display:grid;justify-items:center;gap:2px;padding:4px 8px;border-radius:4px}.gm b{font:600 20px Lora,Georgia,serif}.gm i{font:italic 13px Lora,Georgia,serif;color:#5C4630;min-height:1.2em}
+.gn-n{background:linear-gradient(100deg,rgba(196,150,70,.12),rgba(196,150,70,.38) 30%,rgba(196,150,70,.24) 85%,rgba(196,150,70,.05))}.gn-n b{text-decoration:underline 2px var(--sang,#7A2A24);text-decoration-style:wavy;text-underline-offset:4px}
+.gm.cour{background:#EADFCB;outline:2px solid var(--prune)}.gm.okm{background:#DDE6D6}.gm.kom{background:#F0D9D6}
+.r-ex s{color:#9A8B72;text-decoration-color:#7A2A24}.acc{color:#7A2A24}
 footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-size:14px;color:var(--gris)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.cadre{max-width:380px;margin:10px auto}.etapes,.oracle{grid-template-columns:1fr}}
 </style>
@@ -248,6 +253,12 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 
 <div id="salles-vues"></div>
 
+<!-- ÉPREUVE : LE GROUPE NOMINAL -->
+<section class="vue" id="v-epreuve-groupe-nominal">
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve des monstres</h1><p class="chapo">Le groupe nominal : nom noyau, déterminant, adjectif. Cinq épreuves pour disséquer les créatures du bestiaire.</p></div></div>
+<div class="parch band"><div class="wrap"><div class="quiz" id="jeu2"></div><p style="text-align:center;margin-top:32px"><a href="#herbier" style="color:var(--prune)">Retour à l’Atelier des mots</a></p></div></div>
+</section>
+
 <!-- ÉPREUVE : JUXTAPOSITION ET COORDINATION -->
 <section class="vue" id="v-epreuve-juxtaposition">
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve du bestiaire</h1><p class="chapo">Juxtaposition et coordination : six épreuves pour t’entraîner avant l’évaluation.</p></div></div>
@@ -273,17 +284,18 @@ const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on
 const livreFantomes=`<div class="fiche"><img class="couvimg" src="couv-fantomes.jpg" alt="Couverture : une jeune fille au piano, un fantôme avec un balai derrière la fenêtre, des feuilles mortes qui volent"><div><h3>Histoires de fantômes</h3><p class="aut">Dix nouvelles choisies par Roald Dahl · traduction de Jean-François Ménard</p><p>Une maison hantée, un bateau fantôme, une apparition dans le métro… Roald Dahl a lu des centaines d\u2019histoires de revenants pour n\u2019en garder que dix. Son seul critère : qu\u2019elles te donnent le frisson.</p><p class="curio"><b>Curiosité :</b> Roald Dahl n\u2019a écrit aucune de ces histoires. Il les a choisies, comme un conservateur choisit les pièces de son cabinet.</p><div class="frisson"><span class="sc">Degré de frisson</span><span class="fls" role="img" aria-label="3 bougies sur 5">${[1,1,1,0,0].map(flamme).join('')}</span></div><span class="tag">Recueil de nouvelles fantastiques</span> <span class="tag">Le Livre de poche jeunesse</span></div></div>`;
 const livreEnchanteur=`<div class="fiche"><img class="couvimg" src="couv-enchanteur.jpg" alt="Couverture : un cerf blanc dans une forêt enchantée, près d\u2019un arbre fleuri"><div><p class="avert">Pour les grands lecteurs · à partir de la 3e ou du lycée</p><h3>L\u2019Enchanteur</h3><p class="aut">René Barjavel</p><p>Toujours jeune, rieur et un peu moqueur, Merlin veille sur le royaume d\u2019Arthur, les chevaliers de la Table ronde et la quête du Graal. Mais l\u2019enchanteur a une faiblesse : son amour pour Viviane.</p><p class="curio"><b>Curiosité :</b> Barjavel avait longuement étudié la légende du Graal avant d\u2019écrire ce roman, où Merlin devient le véritable héros de la légende arthurienne.</p><span class="tag">Roman · légende arthurienne</span> <span class="tag">Folio</span></div></div>`;
 const carteJeu=`<h3>L’épreuve du bestiaire</h3><p>Juxtaposition et coordination : six épreuves pour s’entraîner avant l’évaluation, avec la correction à chaque réponse.</p><a class="btn-n" href="#epreuve-juxtaposition">Entrer dans l’épreuve</a>`;
+const carteGN=`<h3 style="margin-top:18px">L’épreuve des monstres</h3><p>Le groupe nominal : nom noyau, déterminant, adjectif et accord, pour disséquer les créatures du bestiaire.</p><a class="btn-n" href="#epreuve-groupe-nominal">Entrer dans l’épreuve</a>`;
 const pages={
-'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',['Vitrine I',{t:'Vitrine II · Rencontrer des monstres',h:carteJeu},'Vitrine III','Vitrine IV','Vitrine V']],
+'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',['Vitrine I',{t:'Vitrine II · Rencontrer des monstres',h:carteJeu+carteGN},'Vitrine III','Vitrine IV','Vitrine V']],
 'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',['Vitrine I','Vitrine II','Vitrine III','Vitrine IV']],
-'herbier':['Les établis de l’atelier','Chaque mot y sera démonté, observé, puis épinglé.',[{t:'Spécimens de grammaire',h:carteJeu},'Spécimens d’orthographe','Spécimens de vocabulaire']],
+'herbier':['Les établis de l’atelier','Chaque mot y sera démonté, observé, puis épinglé.',[{t:'Spécimens de grammaire',h:carteJeu+carteGN},'Spécimens d’orthographe','Spécimens de vocabulaire']],
 'bibliotheque':['Les rayonnages','Les livres arriveront un à un.',[{t:'Coups de cœur',h:livreFantomes},'Défis lecture',{t:'Pour les curieux',h:livreEnchanteur}],'crane.jpg','La lectrice et son secret'],
 'atelier':['Les tables de travail','L’encre est prête, les feuilles attendent.',['Ateliers d’écriture','Jeux d’écriture','Textes des élèves']],
 'passage-secret':['Les chemins du passage','On y avancera pas à pas.',['Fiches méthode','Leçons à écouter','Parcours pas à pas']],
 'salon':['Le salon','Pour les parents et les collègues.',['L’esprit du cabinet','Ressources','Nouvelles du cabinet'],'tasse.jpg','Une tasse de thé pour les visiteurs']};
 document.getElementById('salles-vues').innerHTML=salles.map(s=>{const p=pages[s[0]];return `<section class="vue" id="v-${s[0]}"><div class="wrap tete"><svg aria-hidden="true"><use href="#${s[1]}"/></svg><div><p class="sur">${s[2]} du cabinet</p><h1>${s[3]}</h1><p class="chapo">${s[4]}</p></div>${p[3]?`<figure class="planche"><img src="${p[3]}" alt="Dessin à l\u2019encre de la gardienne : ${p[4]}"><figcaption>${p[4]}</figcaption></figure>`:''}</div><div class="parch band"><div class="wrap"><h2 style="font-size:clamp(30px,4vw,40px)">${p[0]}</h2><p style="font-style:italic;color:#5A5348;margin:8px 0 0">${p[1]}</p><div class="tiroirs">${p[2].map(t=>typeof t==='string'?`<div class="tiroir vide-t"><span class="sc" style="color:var(--prune)">${t}</span><p class="prepa">Vitrine encore vide. La gardienne la remplira bientôt.</p></div>`:`<div class="tiroir plein"><span class="sc" style="color:var(--prune)">${t.t}</span>${t.h}</div>`).join('')}</div></div></div></section>`}).join('');
 
-const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition'];
+const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal'];
 const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 function route(){
@@ -481,6 +493,121 @@ jeu.addEventListener('click',ev=>{
  else if(a==='c2'){S.a2=k;fini(S.ok1&&k===bonne(E,it))}
  vue();
  const f=a==='tk'&&E.type==='verbes'?jeu.querySelector(`[data-act="tk"][data-k="${k}"]`):jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),[data-act="verif"]');
+ f?.focus({preventScroll:true});
+});
+vue();
+}
+</script>
+<script>
+{
+const EP=[
+{t:'Trouve le nom noyau',c:'Touche le nom noyau de ce groupe nominal.',type:'noyau',items:[
+['le terrible *kraken','Le nom noyau est « kraken ». On peut enlever « terrible » (le kraken), mais pas « kraken ».'],
+['un *cyclope affamé','Le nom noyau est « cyclope ». « affamé » est un adjectif : on peut l’enlever.'],
+['les longs *serpents verts','Le nom noyau est « serpents ». « longs » et « verts » sont des adjectifs qui le précisent.'],
+['cette énorme *hydre','Le nom noyau est « hydre ». « cette » est un déterminant, « énorme » un adjectif.'],
+['ses *griffes acérées','Le nom noyau est « griffes ». « acérées » s’accorde avec lui : féminin pluriel.'],
+['le *sphinx mystérieux','Le nom noyau est « sphinx ». L’adjectif peut aussi se placer après le nom.']]},
+{t:'Délimite le groupe nominal',c:'Touche tous les mots du groupe nominal, puis vérifie.',type:'gn',items:[
+['*Le *gigantesque *kraken surgit des flots .','kraken','Le groupe nominal est « Le gigantesque kraken » : déterminant, adjectif, nom noyau.'],
+['Ulysse aveugle *le *cyclope *endormi .','cyclope','Le groupe nominal est « le cyclope endormi » : l’adjectif est placé après le nom.'],
+['*Une *harpie *affamée vole au-dessus du palais .','harpie','Le groupe nominal est « Une harpie affamée ». Le verbe « vole » n’en fait pas partie.'],
+['Persée affronte *la *terrible *Méduse .','Méduse','Le groupe nominal est « la terrible Méduse ». « Persée » forme un autre groupe nominal, à lui tout seul.']]},
+{t:'Quelle est la nature de chaque mot ?',c:'Pour le mot en couleur, choisis : déterminant, nom ou adjectif.',type:'nature',items:[
+[['ces','D'],['affreuses','A'],['harpies','N']],
+[['un','D'],['dragon','N'],['noir','A']],
+[['mes','D'],['petits','A'],['monstres','N'],['terrifiants','A']],
+[['le','D'],['sombre','A'],['labyrinthe','N']]]},
+{t:'Accorde l’adjectif',c:'Choisis la bonne forme de l’adjectif.',type:'accord',items:[
+['des griffes','','acérés','acérées',1,'« griffes » est féminin pluriel : l’adjectif prend un -e et un -s.'],
+['une créature','','monstrueux','monstrueuse',1,'« créature » est féminin singulier : monstrueuse.'],
+['les yeux','','rouge','rouges',1,'« yeux » est au pluriel : l’adjectif prend un -s.'],
+['un œil','','unique','uniques',0,'« œil » est au singulier : pas de -s.'],
+['les','ailes','grand','grandes',1,'« ailes » est féminin pluriel : grandes.']]}];
+const NAT={D:'déterminant',N:'nom',A:'adjectif'},NK=['D','N','A'];
+const Q=[];EP.forEach((e,ei)=>e.items.forEach((it,ii)=>Q.push([ei,ii])));
+const N=Q.length;
+const parse=s=>s.split(' ').map(w=>({m:w[0]==='*',w:w.replace(/^\*/,'')}));
+const esp=(a,i)=>i>0&&!/^[,.]$/.test(a[i].w)?' ':'';
+const RET=`<div class="ret">
+<p class="r-regle">Le groupe nominal <span>=</span> un <b>nom noyau</b><small>et les mots qui l’accompagnent : le déterminant, les adjectifs.</small></p>
+<div class="r-carte"><p class="r-tit">Un groupe nominal, mot à mot</p><p class="gn-ex"><span class="gm"><b>les</b><i>déterminant</i></span><span class="gm"><b>longs</b><i>adjectif</i></span><span class="gm gn-n"><b>serpents</b><i>nom noyau</i></span><span class="gm"><b>verts</b><i>adjectif</i></span></p></div>
+<div class="r-duo">
+<div class="r-carte"><p class="r-tit">Le nom noyau</p><p class="r-def">C’est le mot <b>principal</b>. On ne peut pas l’enlever.</p><p class="r-ex">les <s>longs</s> <u>serpents</u> <s>verts</s> → les <u>serpents</u></p></div>
+<div class="r-carte"><p class="r-tit">Ses compagnons</p><p class="r-def"><span class="li">déterminant</span> avant le nom : le, un, ces, mon…</p><p class="r-def"><span class="li">adjectif</span> il précise le nom, avant ou après lui.</p></div>
+</div>
+<div class="r-carte r-mnemo"><p class="r-tit">L’accord</p><p class="r-phrase">L’adjectif s’accorde avec le nom noyau.</p><p class="r-ex">des <u>griffes</u> acéré<b class="acc">es</b> <span class="r-n">(féminin pluriel)</span></p></div>
+<ol class="r-meth"><li><span>Je <b>trouve</b> le nom noyau.</span></li><li><span>Je <b>repère</b> le déterminant.</span></li><li><span>Je <b>cherche</b> les adjectifs et je vérifie leur accord.</span></li></ol>
+</div>`;
+const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
+let S;
+const raz=()=>Object.assign(S,{ph:0,sel:new Set(),a:null,ok:false,rep:[]});
+const neuf=()=>{S={pos:-1,score:0,par:EP.map(()=>0)};raz()};
+neuf();
+const jeu=document.getElementById('jeu2');
+const choix=(opts,act,etat)=>`<div class="choix ligne">${opts.map((o,k)=>`<button data-act="${act}" data-k="${k}" class="${etat?(k===etat[0]?'bon':k===etat[1]?'faux':''):''}" ${etat?'disabled':''}>${o}</button>`).join('')}</div>`;
+const suite=(ok,txt)=>`<div class="expl" role="status"><b>${ok?'Bravo !':'Pas tout à fait.'}</b> ${txt}</div><div class="btns"><button class="btn" data-act="suiv">${S.pos===N-1?'Dernière épreuve':'Continuer'}</button></div>`;
+function item(){
+ const [ei,ii]=Q[S.pos],E=EP[ei],it=E.items[ii];
+ let h=`<p class="sur" style="color:var(--prune)">Épreuve ${ei+1} sur 5 · question ${ii+1} sur ${E.items.length}</p><h2>${E.t}</h2><p class="cons">${E.c}</p>`;
+ if(E.type==='noyau'||E.type==='gn'){
+  const t=parse(it[0]),G=E.type==='gn';
+  if(G)h+=`<p class="note">Nom noyau : <b>${it[1]}</b></p>`;
+  h+=`<p class="phr">${t.map((x,i)=>{const c=S.ph?(x.m?'ok':(G?S.sel.has(i):S.a===i)?'ko':''):(S.sel.has(i)?'sel':'');return esp(t,i)+(/^[,.]$/.test(x.w)?x.w:`<button class="tk ${c}" data-act="tk" data-k="${i}" ${S.ph?'disabled':''}>${x.w}</button>`)}).join('')}</p>`;
+  if(G&&!S.ph)h+=`<div class="btns"><button class="btn" data-act="verif">Vérifier</button></div>`;
+  if(S.ph)h+=suite(S.ok,G?it[2]:it[1]);
+ }else if(E.type==='nature'){
+  const i=S.rep.length;
+  h+=`<p class="phr gn-ex">${it.map((x,k)=>{const r=S.rep[k];const c=r===undefined?(k===i?'cour':''):(r===x[1]?'okm':'kom');return `<span class="gm ${c}"><b>${x[0]}</b><i>${r===undefined?'&nbsp;':NAT[x[1]]}</i></span>`}).join('')}</p>`;
+  if(!S.ph)h+=`<p class="note">« <b>${it[i][0]}</b> » est…</p>`+choix(['un déterminant','un nom','un adjectif'],'nat',null);
+  else h+=suite(S.ok,S.ok?'Tu as trouvé la nature de chaque mot.':'Sous chaque mot, l’étiquette donne la bonne nature. En rouge : les mots où tu t’es trompé.');
+ }else{
+  const b=it[4];
+  h+=`<p class="phr">${it[0]} <span class="trou">${S.ph?it[2+b]:'……'}</span>${it[1]?' '+it[1]:''}</p>`+choix([it[2],it[3]],'c1',S.ph?[b,S.a]:null);
+  if(S.ph)h+=suite(S.ok,it[5]);
+ }
+ return h;
+}
+function vue(){
+ const pct=Math.max(0,Math.min(S.pos,N+1))/(N+1)*100;
+ let h=`<div class="barre" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
+ if(S.pos<0)h+=`<h2>Prêt à disséquer les monstres ?</h2><p class="cons">Cinq épreuves sur le groupe nominal. À chaque réponse, le cabinet te dit si tu as raison, et pourquoi. Lis d’abord le « Je retiens ».</p><details class="retiens" open><summary>Je retiens</summary>${RET}</details><div class="btns"><button class="btn" data-act="go">Commencer l’épreuve</button></div>`;
+ else if(S.pos<N)h+=`<details class="retiens"><summary>Besoin d’aide ? Je retiens</summary>${RET}</details>`+item();
+ else if(S.pos===N)h+=`<p class="sur" style="color:var(--prune)">Épreuve 5 sur 5 · à toi d’écrire</p><h2>Pour mon bestiaire</h2><p class="cons">Décris ton monstre avec trois groupes nominaux enrichis d’adjectifs.</p><div class="ecr"><label for="g1">1. Son nom et son allure</label><textarea id="g1" placeholder="un monstre …"></textarea><label for="g2">2. Une partie de son corps</label><textarea id="g2" placeholder="ses ailes … / sa queue …"></textarea><label for="g3">3. Son repaire</label><textarea id="g3" placeholder="une grotte …"></textarea><p class="note"><b>Vérifie ton texte :</b></p><ul class="coche">${['Chaque groupe nominal a un déterminant et un nom noyau.','Chaque groupe nominal a au moins un adjectif.','Chaque adjectif est accordé avec son nom noyau.'].map(x=>`<li><label><input type="checkbox">${x}</label></li>`).join('')}</ul></div><div class="btns"><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="voir">Voir un exemple</button><button class="btn" data-act="res">Voir mon résultat</button></div><div class="expl" id="exemple2" hidden><b>Exemple :</b> un monstre minuscule et bavard · ses ailes transparentes · une grotte humide et sombre.</div><p class="note">Recopie tes groupes nominaux dans ton cahier : entoure le nom noyau, souligne les adjectifs.</p>`;
+ else{
+  const n=Math.round(S.score/N*5);
+  h+=`<div class="res"><p class="sur" style="color:var(--prune)">Ton résultat</p><p class="score">${S.score} / ${N}</p><span class="fls" role="img" aria-label="${n} bougies sur 5">${[0,1,2,3,4].map(i=>flamme(i<n)).join('')}</span><h2>${S.score>=16?'Tu maîtrises le groupe nominal !':S.score>=11?'Presque ! Refais les épreuves où tu as hésité.':'Relis le « Je retiens », puis recommence.'}</h2><ul class="bilan">${EP.map((e,i)=>`<li><span>${i+1}. ${e.t}</span><b>${S.par[i]} / ${e.items.length}</b></li>`).join('')}</ul><form class="envoi" id="envoi2"><p class="note"><b>Envoie ton score à la gardienne</b><br>Seule ta professeure verra ton résultat.</p><label for="pn2">Ton prénom et l’initiale de ton nom</label><input id="pn2" maxlength="40" autocomplete="off" placeholder="ex. Léa M." required><label for="cl2">Ta classe</label><select id="cl2" required><option value="">Choisis ta classe…</option><option>6e A</option><option>6e C</option><option>5e A</option></select><div class="btns"><button class="btn" type="submit" id="btEnvoi2">Envoyer mon score</button></div><p class="note" id="etatEnvoi2" role="status"></p></form><div class="btns" style="justify-content:center"><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="rec">Recommencer</button></div></div>`;
+ }
+ jeu.innerHTML=h;
+}
+const ENVOI='https://script.google.com/macros/s/AKfycbzfvD0uP5mCYshQBMVvAcDBVZDEBGTmt31bMiWA2XilPyAAfrFEuLssMkTJRpA2ZlKFoQ/exec';
+jeu.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const pn=document.getElementById('pn2'),cl=document.getElementById('cl2'),bt=document.getElementById('btEnvoi2'),et=document.getElementById('etatEnvoi2');
+ const prenom=pn.value.trim(),classe=cl.value;
+ if(!prenom||!classe){et.textContent='Écris ton prénom et choisis ta classe.';return}
+ bt.disabled=true;et.textContent='Envoi en cours…';
+ fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Le groupe nominal (épreuve des monstres)',score:S.score,sur:N,detail:EP.map((e,i)=>(i+1)+'. '+S.par[i]+'/'+e.items.length).join(' · ')})})
+ .then(()=>{et.textContent='Ton score est bien arrivé chez la gardienne. Bravo !';pn.disabled=cl.disabled=true})
+ .catch(()=>{bt.disabled=false;et.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.'});
+});
+jeu.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act,k=+b.dataset.k;
+ if(a==='voir'){document.getElementById('exemple2').hidden=false;return}
+ if(a==='go'||a==='suiv'||a==='res'||a==='rec'){
+  if(a==='rec')neuf();else{S.pos++;raz()}
+  vue();document.getElementById('v-epreuve-groupe-nominal').scrollIntoView();
+  jeu.querySelector('.choix button,[data-act="tk"],textarea,.btn')?.focus({preventScroll:true});return;
+ }
+ const [ei,ii]=Q[S.pos],E=EP[ei],it=E.items[ii];
+ const fini=ok=>{S.ok=ok;S.ph=2;if(ok){S.score++;S.par[ei]++}};
+ if(a==='tk'){if(E.type==='gn'){S.sel.has(k)?S.sel.delete(k):S.sel.add(k)}else{S.a=k;fini(parse(it[0])[k].m)}}
+ else if(a==='verif'){const v=parse(it[0]).map((x,i)=>x.m?i:-1).filter(i=>i>=0);fini(v.length===S.sel.size&&v.every(i=>S.sel.has(i)))}
+ else if(a==='nat'){S.rep.push(NK[k]);if(S.rep.length===it.length)fini(it.every((x,i)=>x[1]===S.rep[i]))}
+ else if(a==='c1'){S.a=k;fini(k===it[4])}
+ vue();
+ const f=a==='tk'&&E.type==='gn'?jeu.querySelector(`[data-act="tk"][data-k="${k}"]`):jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),[data-act="verif"]');
  f?.focus({preventScroll:true});
 });
 vue();
