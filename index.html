@@ -255,13 +255,13 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 
 <!-- ÉPREUVE : LE GROUPE NOMINAL -->
 <section class="vue" id="v-epreuve-groupe-nominal">
-<div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve des monstres</h1><p class="chapo">Le groupe nominal</p></div></div>
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve du groupe nominal</h1><p class="chapo">Une épreuve de héros contre les monstres de la grammaire</p></div></div>
 <div class="parch band"><div class="wrap"><div class="quiz" id="jeu2"></div><p style="text-align:center;margin-top:32px"><a href="#herbier" style="color:var(--prune)">Retour à l’Atelier des mots</a></p></div></div>
 </section>
 
 <!-- ÉPREUVE : JUXTAPOSITION ET COORDINATION -->
 <section class="vue" id="v-epreuve-juxtaposition">
-<div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve du bestiaire</h1><p class="chapo">Juxtaposition et coordination</p></div></div>
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve de la juxtaposition et de la coordination</h1><p class="chapo">Une épreuve de héros contre les monstres de la grammaire</p></div></div>
 <div class="parch band"><div class="wrap"><div class="quiz" id="jeu"></div><p style="text-align:center;margin-top:32px"><a href="#herbier" style="color:var(--prune)">Retour à l’Atelier des mots</a></p></div></div>
 </section>
 </main>
@@ -283,8 +283,8 @@ document.getElementById('grilleSalles').innerHTML=salles.map(s=>`<a class="vitri
 const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
 const livreFantomes=`<div class="fiche"><img class="couvimg" src="couv-fantomes.jpg" alt="Couverture : une jeune fille au piano, un fantôme avec un balai derrière la fenêtre, des feuilles mortes qui volent"><div><h3>Histoires de fantômes</h3><p class="aut">Dix nouvelles choisies par Roald Dahl · traduction de Jean-François Ménard</p><p>Une maison hantée, un bateau fantôme, une apparition dans le métro… Roald Dahl a lu des centaines d\u2019histoires de revenants pour n\u2019en garder que dix. Son seul critère : qu\u2019elles te donnent le frisson.</p><p class="curio"><b>Curiosité :</b> Roald Dahl n\u2019a écrit aucune de ces histoires. Il les a choisies, comme un conservateur choisit les pièces de son cabinet.</p><div class="frisson"><span class="sc">Degré de frisson</span><span class="fls" role="img" aria-label="3 bougies sur 5">${[1,1,1,0,0].map(flamme).join('')}</span></div><span class="tag">Recueil de nouvelles fantastiques</span> <span class="tag">Le Livre de poche jeunesse</span></div></div>`;
 const livreEnchanteur=`<div class="fiche"><img class="couvimg" src="couv-enchanteur.jpg" alt="Couverture : un cerf blanc dans une forêt enchantée, près d\u2019un arbre fleuri"><div><p class="avert">Pour les grands lecteurs · à partir de la 3e ou du lycée</p><h3>L\u2019Enchanteur</h3><p class="aut">René Barjavel</p><p>Toujours jeune, rieur et un peu moqueur, Merlin veille sur le royaume d\u2019Arthur, les chevaliers de la Table ronde et la quête du Graal. Mais l\u2019enchanteur a une faiblesse : son amour pour Viviane.</p><p class="curio"><b>Curiosité :</b> Barjavel avait longuement étudié la légende du Graal avant d\u2019écrire ce roman, où Merlin devient le véritable héros de la légende arthurienne.</p><span class="tag">Roman · légende arthurienne</span> <span class="tag">Folio</span></div></div>`;
-const carteJeu=`<p>Des épreuves de héros pour t’entraîner.</p><h3>L’épreuve du bestiaire : juxtaposition et coordination</h3><a class="btn-n" href="#epreuve-juxtaposition">Entrer</a>`;
-const carteGN=`<h3 style="margin-top:18px">L’épreuve des monstres : le groupe nominal</h3><a class="btn-n" href="#epreuve-groupe-nominal">Entrer</a>`;
+const carteJeu=`<p>Des épreuves de héros pour t’entraîner contre les monstres de la grammaire.</p><h3>L’épreuve de la juxtaposition et de la coordination</h3><a class="btn-n" href="#epreuve-juxtaposition">Entrer</a>`;
+const carteGN=`<h3 style="margin-top:18px">L’épreuve du groupe nominal</h3><a class="btn-n" href="#epreuve-groupe-nominal">Entrer</a>`;
 const pages={
 'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',['Vitrine I',{t:'Vitrine II · Rencontrer des monstres',h:carteJeu+carteGN},'Vitrine III','Vitrine IV','Vitrine V']],
 'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',['Vitrine I','Vitrine II','Vitrine III','Vitrine IV']],
@@ -472,7 +472,7 @@ jeu.addEventListener('submit',ev=>{
  const prenom=pn.value.trim(),classe=cl.value;
  if(!prenom||!classe){et.textContent='Écris ton prénom et choisis ta classe.';return}
  bt.disabled=true;et.textContent='Envoi en cours…';
- fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Juxtaposition et coordination (épreuve du bestiaire)',score:S.score,sur:N,detail:EP.map((e,i)=>(i+1)+'. '+S.par[i]+'/'+e.items.length).join(' · ')})})
+ fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Juxtaposition et coordination',score:S.score,sur:N,detail:EP.map((e,i)=>(i+1)+'. '+S.par[i]+'/'+e.items.length).join(' · ')})})
  .then(()=>{et.textContent='Ton score est bien arrivé chez la gardienne. Bravo !';pn.disabled=cl.disabled=true})
  .catch(()=>{bt.disabled=false;et.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.'});
 });
@@ -587,7 +587,7 @@ jeu.addEventListener('submit',ev=>{
  const prenom=pn.value.trim(),classe=cl.value;
  if(!prenom||!classe){et.textContent='Écris ton prénom et choisis ta classe.';return}
  bt.disabled=true;et.textContent='Envoi en cours…';
- fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Le groupe nominal (épreuve des monstres)',score:S.score,sur:N,detail:EP.map((e,i)=>(i+1)+'. '+S.par[i]+'/'+e.items.length).join(' · ')})})
+ fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Groupe nominal',score:S.score,sur:N,detail:EP.map((e,i)=>(i+1)+'. '+S.par[i]+'/'+e.items.length).join(' · ')})})
  .then(()=>{et.textContent='Ton score est bien arrivé chez la gardienne. Bravo !';pn.disabled=cl.disabled=true})
  .catch(()=>{bt.disabled=false;et.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.'});
 });
