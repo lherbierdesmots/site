@@ -150,6 +150,7 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .papillon svg{display:block;width:100%;height:auto;overflow:visible}
 .ag,.ad{transform-box:view-box;transform-origin:60px 50px}
 @media(max-width:760px){.papillon:nth-child(n+6){display:none}}
+.envoi{max-width:440px;margin:28px auto 8px;text-align:left}.envoi label{display:block;font-weight:600;margin:12px 0 6px}.envoi input,.envoi select{width:100%;font:16px Lora,Georgia,serif;padding:10px 12px;min-height:44px;border:1px solid #CFC2A6;background:var(--parch2);color:var(--encre)}.envoi input:focus-visible,.envoi select:focus-visible{outline:3px solid var(--or2)}
 footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-size:14px;color:var(--gris)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.cadre{max-width:380px;margin:10px auto}.etapes,.oracle{grid-template-columns:1fr}}
 </style>
@@ -397,10 +398,21 @@ function vue(){
  else if(S.pos===N)h+=`<p class="sur" style="color:var(--prune)">Épreuve 6 sur 6 · à toi d’écrire</p><h2>Pour mon bestiaire</h2><p class="cons">Invente un monstre et écris trois phrases complexes sur lui.</p><div class="ecr"><label for="e1">1. Une phrase avec des propositions juxtaposées</label><textarea id="e1" placeholder="Mon monstre s’appelle …, il …"></textarea><label for="e2">2. Une phrase coordonnée avec « mais »</label><textarea id="e2" placeholder="Il est … mais il …"></textarea><label for="e3">3. Une phrase coordonnée avec « car »</label><textarea id="e3" placeholder="Les villageois le fuient car il …"></textarea><p class="note"><b>Vérifie ton texte :</b></p><ul class="coche">${['Chaque phrase a au moins deux verbes conjugués, chacun avec son sujet.','La phrase 1 relie les propositions par , ou ; ou : sans conjonction.','La phrase 2 contient « mais » et exprime une opposition.','La phrase 3 contient « car » et donne une cause.'].map(x=>`<li><label><input type="checkbox">${x}</label></li>`).join('')}</ul></div><div class="btns"><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="voir">Voir un exemple</button><button class="btn" data-act="res">Voir mon résultat</button></div><div class="expl" id="exemple" hidden><b>Exemple :</b> Mon monstre s’appelle Glouglou, il vit au fond d’un puits. Il est minuscule mais il mord très fort. Les villageois le fuient car il crache du feu.</div><p class="note">Recopie tes phrases dans ton cahier : souligne les verbes conjugués et entoure ce qui relie les propositions.</p>`;
  else{
   const n=Math.round(S.score/N*5);
-  h+=`<div class="res"><p class="sur" style="color:var(--prune)">Ton résultat</p><p class="score">${S.score} / ${N}</p><span class="fls" role="img" aria-label="${n} bougies sur 5">${[0,1,2,3,4].map(i=>flamme(i<n)).join('')}</span><h2>${S.score>=20?'Tu es prêt pour l’évaluation !':S.score>=14?'Presque ! Refais les épreuves où tu as hésité.':'Relis le « Je retiens », puis recommence.'}</h2><ul class="bilan">${EP.map((e,i)=>`<li><span>${i+1}. ${e.t}</span><b>${S.par[i]} / ${e.items.length}</b></li>`).join('')}</ul><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Recommencer</button></div></div>`;
+  h+=`<div class="res"><p class="sur" style="color:var(--prune)">Ton résultat</p><p class="score">${S.score} / ${N}</p><span class="fls" role="img" aria-label="${n} bougies sur 5">${[0,1,2,3,4].map(i=>flamme(i<n)).join('')}</span><h2>${S.score>=20?'Tu es prêt pour l’évaluation !':S.score>=14?'Presque ! Refais les épreuves où tu as hésité.':'Relis le « Je retiens », puis recommence.'}</h2><ul class="bilan">${EP.map((e,i)=>`<li><span>${i+1}. ${e.t}</span><b>${S.par[i]} / ${e.items.length}</b></li>`).join('')}</ul><form class="envoi" id="envoi"><p class="note"><b>Envoie ton score à la gardienne</b><br>Seule ta professeure verra ton résultat.</p><label for="pn">Ton prénom et l’initiale de ton nom</label><input id="pn" maxlength="40" autocomplete="off" placeholder="ex. Léa M." required><label for="cl">Ta classe</label><select id="cl" required><option value="">Choisis ta classe…</option><option>6e A</option><option>6e C</option><option>5e A</option></select><div class="btns"><button class="btn" type="submit" id="btEnvoi">Envoyer mon score</button></div><p class="note" id="etatEnvoi" role="status"></p></form><div class="btns" style="justify-content:center"><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="rec">Recommencer</button></div></div>`;
  }
  jeu.innerHTML=h;
 }
+const ENVOI='https://script.google.com/macros/s/AKfycbzfvD0uP5mCYshQBMVvAcDBVZDEBGTmt31bMiWA2XilPyAAfrFEuLssMkTJRpA2ZlKFoQ/exec';
+jeu.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const pn=document.getElementById('pn'),cl=document.getElementById('cl'),bt=document.getElementById('btEnvoi'),et=document.getElementById('etatEnvoi');
+ const prenom=pn.value.trim(),classe=cl.value;
+ if(!prenom||!classe){et.textContent='Écris ton prénom et choisis ta classe.';return}
+ bt.disabled=true;et.textContent='Envoi en cours…';
+ fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Juxtaposition et coordination (épreuve du bestiaire)',score:S.score,sur:N,detail:EP.map((e,i)=>(i+1)+'. '+S.par[i]+'/'+e.items.length).join(' · ')})})
+ .then(()=>{et.textContent='Ton score est bien arrivé chez la gardienne. Bravo !';pn.disabled=cl.disabled=true})
+ .catch(()=>{bt.disabled=false;et.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.'});
+});
 jeu.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
  const a=b.dataset.act,k=+b.dataset.k;
