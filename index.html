@@ -151,32 +151,42 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .ag,.ad{transform-box:view-box;transform-origin:60px 50px}
 @media(max-width:760px){.papillon:nth-child(n+6){display:none}}
 .envoi{max-width:440px;margin:28px auto 8px;text-align:left}.envoi label{display:block;font-weight:600;margin:12px 0 6px}.envoi input,.envoi select{width:100%;font:16px Lora,Georgia,serif;padding:10px 12px;min-height:44px;border:1px solid #CFC2A6;background:var(--parch2);color:var(--encre)}.envoi input:focus-visible,.envoi select:focus-visible{outline:3px solid var(--or2)}
-.ret{display:grid;gap:14px;padding:6px 0 14px;color:var(--encre)}
+.ret{--encre-s:#3B2717;--sang:#7A2A24;--sepia:#8A5A2B;position:relative;display:grid;gap:16px;padding:34px clamp(16px,4vw,36px) 30px;margin:4px 0 14px;color:var(--encre-s);
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 12% 8%,rgba(160,110,50,.22),transparent 45%),radial-gradient(ellipse at 90% 95%,rgba(140,90,40,.25),transparent 50%),radial-gradient(circle at 70% 30%,rgba(190,150,90,.12),transparent 35%),linear-gradient(170deg,#F6EBD0,#EBD9B4 60%,#E4CFA4);
+border-radius:14px 4px 18px 6px/6px 16px 5px 14px;box-shadow:inset 0 0 38px rgba(110,70,25,.38),inset 0 0 6px rgba(110,70,25,.4),0 6px 18px rgba(30,20,10,.35)}
+.ret::before{content:"H";position:absolute;top:-14px;right:22px;width:58px;height:58px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 38% 32%,#B8434A,#7E1F27 62%,#5E141B);box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 0 0 5px rgba(0,0,0,.12);color:#F0D7B6;font:italic 30px/58px "IM Fell English",Georgia,serif;text-align:center;transform:rotate(-8deg)}
 .ret p{margin:0}
-.r-regle{text-align:center;font-family:"IM Fell English",Georgia,serif;font-size:clamp(22px,3vw,28px);background:var(--prune);color:var(--parch);padding:14px 16px}
-.r-regle b{font-size:1.3em;color:var(--or2)}.r-regle span{color:var(--or2);margin:0 .2em}
-.r-regle small{display:block;font:italic 15px Lora,Georgia,serif;color:#EADFCB;margin-top:4px}
-.r-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.r-carte{background:#FFFDF7;border:1px solid #D8CBAE;border-top:4px solid var(--or);padding:14px 16px;display:grid;gap:8px}
-.r-tit{font-family:"IM Fell English SC",Georgia,serif;font-size:19px;letter-spacing:.04em;color:var(--prune)}
-.r-ex{font-size:17px;line-height:2}
-.r-ex u{text-decoration:underline 2px var(--prune);text-underline-offset:3px}
-.r-n,.r-def{font-size:15px;color:#4A4458}
-.r-h{font-family:"IM Fell English",Georgia,serif;font-size:22px;text-align:center;margin-top:4px!important}
-.pr{padding:2px 4px;border-radius:3px}.pr::before{content:"[";color:var(--or);font-weight:700;margin-right:2px}.pr::after{content:"]";color:var(--or);font-weight:700;margin-left:2px}
-.p1{background:rgba(168,132,73,.18)}.p2{background:rgba(95,122,97,.2)}
-.li{display:inline-block;background:var(--prune);color:var(--parch);font-weight:600;padding:0 8px;border-radius:999px;line-height:1.6;font-size:.95em}
-.r-mnemo{border-top-color:var(--prune);text-align:center}
-.r-phrase{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:22px}
-.r-phrase s{color:#9A8F7C}
-.r-puces{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.li.intrus{background:none;color:#9A8F7C;border:1px dashed #9A8F7C;text-decoration:line-through}
-.r-sens{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.r-sens p{background:#FFFDF7;border:1px solid #D8CBAE;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:16px}
-.r-piege{border-top-color:var(--carmin)}
-.r-meth{list-style:none;counter-reset:m;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
-.r-meth li{counter-increment:m;display:flex;gap:10px;align-items:center;background:var(--parch2);border:1px solid #D8CBAE;padding:10px 12px;font-size:16px}
-.r-meth li::before{content:counter(m);flex:none;width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--nuit);display:grid;place-items:center;font:20px "IM Fell English",Georgia,serif}
+.r-regle{text-align:center;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:clamp(24px,3.4vw,32px);color:var(--sang);padding:6px 10px 12px;border-bottom:1px solid rgba(138,90,43,.45);border-top:1px solid rgba(138,90,43,.45);background:linear-gradient(rgba(138,90,43,.45),rgba(138,90,43,.45)) center 4px/100% 1px no-repeat}
+.r-regle::before{content:"❧ ";color:var(--sepia);font-style:normal}.r-regle::after{content:" ☙";color:var(--sepia);font-style:normal}
+.r-regle b{font-size:1.35em;color:var(--encre-s)}.r-regle span{color:var(--sepia);margin:0 .2em}
+.r-regle small{display:block;font:italic 15px Lora,Georgia,serif;color:#5C4630;margin-top:2px}
+.r-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.r-carte{position:relative;background:rgba(255,250,236,.62);border:1px solid rgba(138,90,43,.38);border-radius:3px 6px 4px 7px;padding:16px 18px 14px;display:grid;gap:8px;box-shadow:2px 3px 0 rgba(110,70,25,.12),inset 0 0 18px rgba(170,120,60,.12);transform:rotate(-.35deg)}
+.r-duo .r-carte:nth-child(2){transform:rotate(.4deg)}
+.r-carte::after{content:"";position:absolute;top:-7px;left:50%;width:64px;height:15px;margin-left:-32px;background:rgba(214,196,150,.75);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:rotate(-2deg)}
+.r-tit{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:23px;color:var(--sang);border-bottom:1px dotted rgba(138,90,43,.55);padding-bottom:4px}
+.r-ex{font-size:17px;line-height:2.05}
+.r-ex u{text-decoration:underline 2px var(--sang);text-decoration-style:wavy;text-underline-offset:4px}
+.r-n,.r-def{font-size:15px;color:#5C4630}
+.r-h{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:24px;text-align:center;color:var(--encre-s)}
+.r-h::before,.r-h::after{content:"~";color:var(--sepia);margin:0 .5em}
+.pr{padding:2px 5px;border-radius:40% 30% 45% 35%/30% 40% 35% 45%}.pr::before{content:"[";color:var(--sepia);font-weight:700;margin-right:2px}.pr::after{content:"]";color:var(--sepia);font-weight:700;margin-left:2px}
+.p1{background:linear-gradient(100deg,rgba(196,150,70,.12),rgba(196,150,70,.34) 30%,rgba(196,150,70,.22) 85%,rgba(196,150,70,.05))}
+.p2{background:linear-gradient(100deg,rgba(110,140,100,.1),rgba(110,140,100,.32) 30%,rgba(110,140,100,.22) 85%,rgba(110,140,100,.05))}
+.li{display:inline-block;background:#5A2A2A;color:#F4E6C8;font:italic 600 .95em/1.6 Lora,Georgia,serif;padding:0 9px;border-radius:46% 54% 42% 58%/58% 44% 56% 42%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12),0 1px 0 rgba(255,255,255,.3)}
+.r-mnemo{text-align:center}
+.r-phrase{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:26px;color:var(--encre-s)}
+.r-phrase s{color:#A38F70;text-decoration-color:var(--sang)}
+.r-puces{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.li.intrus{background:none;color:#8F7B5E;box-shadow:none;border:1px dashed #8F7B5E;text-decoration:line-through var(--sang)}
+.r-sens{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.r-sens p{background:rgba(255,250,236,.55);border:1px solid rgba(138,90,43,.32);border-radius:3px 7px 4px 6px;padding:10px 12px;display:flex;gap:10px;align-items:center;font:italic 17px "IM Fell English",Georgia,serif;color:var(--encre-s)}
+.r-sens p:nth-child(odd){transform:rotate(-.6deg)}.r-sens p:nth-child(even){transform:rotate(.5deg)}
+.r-piege{border-left:4px solid var(--sang)}
+.r-meth{list-style:none;counter-reset:m;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.r-meth li{counter-increment:m;display:flex;gap:12px;align-items:center;background:rgba(255,250,236,.5);border:1px solid rgba(138,90,43,.32);border-radius:4px 7px 3px 6px;padding:10px 12px;font-size:16px}
+.r-meth li::before{content:counter(m);flex:none;width:34px;height:34px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 38% 32%,#B8434A,#7E1F27 62%,#5E141B);color:#F0D7B6;display:grid;place-items:center;font:italic 20px "IM Fell English",Georgia,serif;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+@media(prefers-reduced-motion:reduce){.r-carte,.r-sens p{transform:none!important}}
 footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-size:14px;color:var(--gris)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.cadre{max-width:380px;margin:10px auto}.etapes,.oracle{grid-template-columns:1fr}}
 </style>
