@@ -187,6 +187,20 @@ border-radius:14px 4px 18px 6px/6px 16px 5px 14px;box-shadow:inset 0 0 38px rgba
 .r-meth li{counter-increment:m;display:flex;gap:12px;align-items:center;background:rgba(255,250,236,.5);border:1px solid rgba(138,90,43,.32);border-radius:4px 7px 3px 6px;padding:10px 12px;font-size:16px}
 .r-meth li::before{content:counter(m);flex:none;width:34px;height:34px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 38% 32%,#B8434A,#7E1F27 62%,#5E141B);color:#F0D7B6;display:grid;place-items:center;font:italic 20px "IM Fell English",Georgia,serif;box-shadow:0 2px 3px rgba(0,0,0,.3)}
 @media(prefers-reduced-motion:reduce){.r-carte,.r-sens p{transform:none!important}}
+.grimoire{position:relative;padding:clamp(12px,2.6vw,24px);margin:8px 0 18px;border-radius:14px 8px 8px 14px;background:radial-gradient(circle at 17px 17px,#F3D98C 0 4px,#A9843A 5px 7px,#5A3C12 8px,transparent 9px),radial-gradient(circle at calc(100% - 17px) 17px,#F3D98C 0 4px,#A9843A 5px 7px,#5A3C12 8px,transparent 9px),radial-gradient(circle at 17px calc(100% - 17px),#F3D98C 0 4px,#A9843A 5px 7px,#5A3C12 8px,transparent 9px),radial-gradient(circle at calc(100% - 17px) calc(100% - 17px),#F3D98C 0 4px,#A9843A 5px 7px,#5A3C12 8px,transparent 9px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)'/%3E%3C/svg%3E"),linear-gradient(135deg,#55291B,#33160E 45%,#4B2319 75%,#2C120B);box-shadow:inset 0 0 0 2px #B8913F,inset 0 0 0 6px #33160E,inset 0 0 0 7px #8A6A2A,inset 8px 0 14px rgba(0,0,0,.45),0 12px 26px rgba(0,0,0,.45)}
+.grimoire::after{content:"";position:absolute;top:-8px;right:clamp(30px,8vw,70px);width:24px;height:clamp(90px,16vw,130px);background:linear-gradient(90deg,#6E1A22,#B03A42 45%,#7E1F27);clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%);filter:drop-shadow(1px 2px 2px rgba(0,0,0,.4));z-index:2}
+.grimoire .ret{margin:0;border-radius:3px 6px 6px 3px;background-image:linear-gradient(90deg,rgba(80,50,20,.42),rgba(80,50,20,0) 5%,rgba(80,50,20,0) 96%,rgba(80,50,20,.18)),repeating-linear-gradient(0deg,transparent 0 3px,rgba(140,100,50,.025) 3px 4px)}
+.grimoire .ret{background-color:#EEDDB8}
+.grimoire .ret::before{content:none}
+.r-entete{text-align:center;font:13px "IM Fell English SC",Georgia,serif;letter-spacing:.18em;color:var(--sepia);border-bottom:1px solid rgba(138,90,43,.4);padding-bottom:6px}
+.r-chap{text-align:center;font:clamp(26px,3.6vw,34px)/1.2 "IM Fell English",Georgia,serif;color:var(--encre-s)}
+.lettrine{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin-right:.08em;vertical-align:-.45em;font-size:1.25em;color:#F3D98C;background:radial-gradient(circle at 30% 30%,rgba(255,220,140,.25),transparent 60%),repeating-linear-gradient(45deg,#7E1F27 0 6px,#741C24 6px 12px);border:3px double #C9A24E;box-shadow:0 2px 4px rgba(0,0,0,.3);text-shadow:0 1px 0 #5A3C12}
+.r-folio{text-align:center;font:italic 14px "IM Fell English",Georgia,serif;color:var(--sepia);border-top:1px solid rgba(138,90,43,.4);padding-top:6px}
+.grimoire .r-carte,.grimoire .r-duo .r-carte:nth-child(2),.grimoire .r-sens p{transform:none}
+.grimoire .r-carte{background:rgba(255,250,236,.42);border:1px solid rgba(138,90,43,.5);outline:1px solid rgba(138,90,43,.28);outline-offset:-6px;border-radius:2px;box-shadow:none;padding:18px 20px 16px}
+.grimoire .r-carte::after{content:"❦";position:absolute;top:-11px;left:50%;width:auto;height:auto;margin-left:-.6em;padding:0 .3em;background:#EEDDB8;box-shadow:none;transform:none;color:var(--sepia);font-size:16px;line-height:1.2}
+.grimoire .r-piege{border-left:1px solid rgba(138,90,43,.5)}.grimoire .r-piege .r-tit{color:var(--sang)}
+.grimoire .r-sens p,.grimoire .r-meth li{border-radius:2px;background:rgba(255,250,236,.38)}
 footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-size:14px;color:var(--gris)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.cadre{max-width:380px;margin:10px auto}.etapes,.oracle{grid-template-columns:1fr}}
 </style>
@@ -389,7 +403,9 @@ const parse=s=>s.split(' ').map(w=>({v:w[0]==='*',l:w[0]==='^',w:w.replace(/^[*^
 const esp=(a,i)=>i>0&&!/^[,.]$/.test(a[i].w)&&!/['’]$/.test(a[i-1].w)?' ':'';
 const lie=(a,p,b)=>a+(p===','?'':' ')+p+' '+b;
 const bonne=(E,it)=>({verbes:it[1]==='simple'?0:1,et:it[1],lien:it[1]==='J'?0:1,conj:CONJ.indexOf(it[2]),relier:CONJ.indexOf(it[3])})[E.type];
-const RET=`<div class="ret">
+const RET=`<div class="grimoire"><div class="ret">
+<p class="r-entete">Grimoire de l’Herbier · Chapitre des propositions</p>
+<p class="r-chap"><span class="lettrine">J</span>uxtaposition &amp; coordination</p>
 <p class="r-regle"><b>1</b> verbe conjugué <span>=</span> <b>1</b> proposition<small>Un verbe à l’infinitif (fuir, manger) ne compte pas.</small></p>
 <div class="r-duo">
 <div class="r-carte"><p class="r-tit">Phrase simple</p><p class="r-ex"><span class="pr p1">Le kraken <u>surgit</u> des profondeurs.</span></p><p class="r-n">1 verbe · 1 proposition</p></div>
@@ -404,7 +420,8 @@ const RET=`<div class="ret">
 <div class="r-sens"><p><span class="li">et</span> ajout</p><p><span class="li">mais</span> opposition</p><p><span class="li">ou</span> choix</p><p><span class="li">car</span> cause</p></div>
 <div class="r-carte r-piege"><p class="r-tit">Le piège du « et »</p><p class="r-ex"><span class="pr p1">Méduse <span class="li">et</span> ses sœurs <u>vivent</u> loin.</span></p><p class="r-n">Ici, <i>et</i> relie deux mots : un seul verbe, donc une phrase simple.</p></div>
 <ol class="r-meth"><li><span>Je <b>souligne</b> les verbes conjugués.</span></li><li><span>Je <b>compte</b> les propositions.</span></li><li><span>Je <b>regarde</b> ce qui les relie.</span></li></ol>
-</div>`;
+<p class="r-folio">~ folio XIII ~</p>
+</div></div>`;
 const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
 let S;
 const raz=()=>Object.assign(S,{ph:0,sel:new Set(),a1:null,a2:null,ok1:false,ok:false});
