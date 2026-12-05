@@ -151,6 +151,32 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .ag,.ad{transform-box:view-box;transform-origin:60px 50px}
 @media(max-width:760px){.papillon:nth-child(n+6){display:none}}
 .envoi{max-width:440px;margin:28px auto 8px;text-align:left}.envoi label{display:block;font-weight:600;margin:12px 0 6px}.envoi input,.envoi select{width:100%;font:16px Lora,Georgia,serif;padding:10px 12px;min-height:44px;border:1px solid #CFC2A6;background:var(--parch2);color:var(--encre)}.envoi input:focus-visible,.envoi select:focus-visible{outline:3px solid var(--or2)}
+.ret{display:grid;gap:14px;padding:6px 0 14px;color:var(--encre)}
+.ret p{margin:0}
+.r-regle{text-align:center;font-family:"IM Fell English",Georgia,serif;font-size:clamp(22px,3vw,28px);background:var(--prune);color:var(--parch);padding:14px 16px}
+.r-regle b{font-size:1.3em;color:var(--or2)}.r-regle span{color:var(--or2);margin:0 .2em}
+.r-regle small{display:block;font:italic 15px Lora,Georgia,serif;color:#EADFCB;margin-top:4px}
+.r-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.r-carte{background:#FFFDF7;border:1px solid #D8CBAE;border-top:4px solid var(--or);padding:14px 16px;display:grid;gap:8px}
+.r-tit{font-family:"IM Fell English SC",Georgia,serif;font-size:19px;letter-spacing:.04em;color:var(--prune)}
+.r-ex{font-size:17px;line-height:2}
+.r-ex u{text-decoration:underline 2px var(--prune);text-underline-offset:3px}
+.r-n,.r-def{font-size:15px;color:#4A4458}
+.r-h{font-family:"IM Fell English",Georgia,serif;font-size:22px;text-align:center;margin-top:4px!important}
+.pr{padding:2px 4px;border-radius:3px}.pr::before{content:"[";color:var(--or);font-weight:700;margin-right:2px}.pr::after{content:"]";color:var(--or);font-weight:700;margin-left:2px}
+.p1{background:rgba(168,132,73,.18)}.p2{background:rgba(95,122,97,.2)}
+.li{display:inline-block;background:var(--prune);color:var(--parch);font-weight:600;padding:0 8px;border-radius:999px;line-height:1.6;font-size:.95em}
+.r-mnemo{border-top-color:var(--prune);text-align:center}
+.r-phrase{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:22px}
+.r-phrase s{color:#9A8F7C}
+.r-puces{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.li.intrus{background:none;color:#9A8F7C;border:1px dashed #9A8F7C;text-decoration:line-through}
+.r-sens{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.r-sens p{background:#FFFDF7;border:1px solid #D8CBAE;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:16px}
+.r-piege{border-top-color:var(--carmin)}
+.r-meth{list-style:none;counter-reset:m;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.r-meth li{counter-increment:m;display:flex;gap:10px;align-items:center;background:var(--parch2);border:1px solid #D8CBAE;padding:10px 12px;font-size:16px}
+.r-meth li::before{content:counter(m);flex:none;width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--nuit);display:grid;place-items:center;font:20px "IM Fell English",Georgia,serif}
 footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-size:14px;color:var(--gris)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.cadre{max-width:380px;margin:10px auto}.etapes,.oracle{grid-template-columns:1fr}}
 </style>
@@ -353,7 +379,22 @@ const parse=s=>s.split(' ').map(w=>({v:w[0]==='*',l:w[0]==='^',w:w.replace(/^[*^
 const esp=(a,i)=>i>0&&!/^[,.]$/.test(a[i].w)&&!/['’]$/.test(a[i-1].w)?' ':'';
 const lie=(a,p,b)=>a+(p===','?'':' ')+p+' '+b;
 const bonne=(E,it)=>({verbes:it[1]==='simple'?0:1,et:it[1],lien:it[1]==='J'?0:1,conj:CONJ.indexOf(it[2]),relier:CONJ.indexOf(it[3])})[E.type];
-const RET=`<ul><li>Une <b>proposition</b> contient un sujet et un <b>verbe conjugué</b>. Il y a autant de propositions que de verbes conjugués. Un verbe à l’infinitif ne compte pas.</li><li><b>Phrase simple</b> = une proposition. <b>Phrase complexe</b> = plusieurs propositions.</li><li><b>Juxtaposition</b> : les propositions sont reliées par un signe de ponctuation ( , ; : ). <i>Le kraken surgit, les marins crient.</i></li><li><b>Coordination</b> : elles sont reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>). <i>Le kraken surgit et les marins crient.</i></li><li>Le sens : <i>et</i> = ajout · <i>mais</i> = opposition · <i>ou</i> = choix · <i>car</i> = cause.</li><li>Piège : <i>et</i> peut relier deux mots. <i>Méduse et ses sœurs vivent loin.</i> → un seul verbe : phrase simple.</li></ul><p><b>Méthode :</b> 1. je repère les verbes conjugués ; 2. je compte les propositions ; 3. je regarde ce qui les relie.</p>`;
+const RET=`<div class="ret">
+<p class="r-regle"><b>1</b> verbe conjugué <span>=</span> <b>1</b> proposition<small>Un verbe à l’infinitif (fuir, manger) ne compte pas.</small></p>
+<div class="r-duo">
+<div class="r-carte"><p class="r-tit">Phrase simple</p><p class="r-ex"><span class="pr p1">Le kraken <u>surgit</u> des profondeurs.</span></p><p class="r-n">1 verbe · 1 proposition</p></div>
+<div class="r-carte"><p class="r-tit">Phrase complexe</p><p class="r-ex"><span class="pr p1">Le kraken <u>surgit</u></span>, <span class="pr p2">les marins <u>crient</u>.</span></p><p class="r-n">2 verbes · 2 propositions</p></div>
+</div>
+<p class="r-h">Comment relier deux propositions ?</p>
+<div class="r-duo">
+<div class="r-carte"><p class="r-tit">Juxtaposition</p><p class="r-def">avec une <b>ponctuation</b> <span class="li">,</span> <span class="li">;</span> <span class="li">:</span></p><p class="r-ex"><span class="pr p1">Le kraken surgit</span><span class="li">,</span> <span class="pr p2">les marins crient.</span></p></div>
+<div class="r-carte"><p class="r-tit">Coordination</p><p class="r-def">avec une <b>conjonction de coordination</b></p><p class="r-ex"><span class="pr p1">Le kraken surgit</span> <span class="li">et</span> <span class="pr p2">les marins crient.</span></p></div>
+</div>
+<div class="r-carte r-mnemo"><p class="r-tit">Les conjonctions de coordination</p><p class="r-phrase">« Mais où est <s>donc</s> Ornicar ? »</p><p class="r-puces"><span class="li">mais</span><span class="li">ou</span><span class="li">et</span><span class="li intrus">donc</span><span class="li">or</span><span class="li">ni</span><span class="li">car</span></p><p class="r-n">Attention à l’intrus : <i>donc</i> est un adverbe.</p></div>
+<div class="r-sens"><p><span class="li">et</span> ajout</p><p><span class="li">mais</span> opposition</p><p><span class="li">ou</span> choix</p><p><span class="li">car</span> cause</p></div>
+<div class="r-carte r-piege"><p class="r-tit">Le piège du « et »</p><p class="r-ex"><span class="pr p1">Méduse <span class="li">et</span> ses sœurs <u>vivent</u> loin.</span></p><p class="r-n">Ici, <i>et</i> relie deux mots : un seul verbe, donc une phrase simple.</p></div>
+<ol class="r-meth"><li><span>Je <b>souligne</b> les verbes conjugués.</span></li><li><span>Je <b>compte</b> les propositions.</span></li><li><span>Je <b>regarde</b> ce qui les relie.</span></li></ol>
+</div>`;
 const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
 let S;
 const raz=()=>Object.assign(S,{ph:0,sel:new Set(),a1:null,a2:null,ok1:false,ok:false});
