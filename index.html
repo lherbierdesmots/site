@@ -143,6 +143,8 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .memo{margin-top:44px;border:1px solid var(--or);outline:1px solid var(--or);outline-offset:6px;padding:24px clamp(16px,4vw,36px);background:var(--parch2)}
 .memo dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px;margin:12px 0 0}.memo dt{font:22px 'IM Fell English',serif;color:var(--prune)}.memo dd{margin:0;font-size:16.5px;align-self:center}
 @media(max-width:700px){.n-sind{grid-template-columns:1fr}.memo dl{grid-template-columns:1fr;gap:2px}.memo dd{margin-bottom:10px}}
+.pre{outline:3px solid var(--prune)!important;outline-offset:1px;background:#EFE3CB!important}
+.valider{margin-top:16px}.valider .btn[disabled]{opacity:.45;cursor:default}
 .quiz{max-width:760px;margin:0 auto}
 .barre{height:6px;background:#D8CBAE;margin:10px 0 24px}.barre i{display:block;height:100%;background:var(--abs);transition:width .3s}
 .q h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}
@@ -371,8 +373,14 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <dt>Merveilleux</dt><dd>Le surnaturel qui paraît normal dans l’univers de l’histoire.</dd></dl></div>
 
 <figure class="n-fig n-large"><img src="nuits-orient.jpg" alt="Une ville d’Orient au crépuscule, vue depuis une terrasse ombragée"><figcaption>Une ville d’Orient au crépuscule</figcaption></figure>
+<div class="btns" style="justify-content:center"><a class="btn" href="#epreuve-nuits">Passer l’épreuve des Mille et Une Nuits</a></div>
 <p style="text-align:center;margin-top:32px"><a href="#salle-5e" style="color:var(--prune)">Retour à la Salle des 5e</a></p>
 </div></div>
+</section>
+<!-- ÉPREUVE : LES MILLE ET UNE NUITS -->
+<section class="vue" id="v-epreuve-nuits">
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-sablier"/></svg><div><p class="sur">Salle des 5e · Vitrine I</p><h1>L’épreuve des Mille et Une Nuits</h1><p class="chapo">Sauras-tu tenir le sultan en haleine jusqu’à l’aube ?</p></div></div>
+<div class="parch band"><div class="wrap"><div class="quiz" id="jeu4"></div><p style="text-align:center;margin-top:32px"><a href="#mille-et-une-nuits" style="color:var(--prune)">Retour à la vitrine des Mille et Une Nuits</a></p></div></div>
 </section>
 </main>
 
@@ -400,7 +408,7 @@ const carteAventure=`<p>Michael, Kensuké, Robinson ou Stella : et toi, quel ave
 const livreKensuke=`<div class="fiche" style="margin-top:26px"><img class="couvimg" src="couv-kensuke.jpg" alt="Couverture : un garçon en marinière et sa chienne, cachés dans la végétation, regardent un homme sur la plage"><div><h3>Le Royaume de Kensuké</h3><p class="aut">Michael Morpurgo</p><p>Michael, onze ans, fait le tour du monde en voilier avec ses parents et sa chienne Stella. Une nuit de tempête, il passe par-dessus bord et se réveille sur une île… qui n\u2019est pas aussi déserte qu\u2019elle en a l\u2019air.</p><p class="curio"><b>Curiosité :</b> le roman a été adapté en film d\u2019animation en 2023.</p><span class="tag">Roman d\u2019aventure</span> <span class="tag">Folio Junior</span></div></div>`;
 const livrePercy=`<div class="fiche"><img class="couvimg" src="couv-percy.jpg" alt="Couverture : un garçon brandit une épée sous un ciel d\u2019orage zébré d\u2019éclairs, au-dessus de New York"><div><p class="alire">Lecture des 6e · à lire pour le 11\u00a0janvier</p><h3>Percy Jackson et le Voleur de foudre</h3><p class="aut">Rick Riordan · tome 1</p><p>Percy, douze ans, se fait renvoyer de toutes ses écoles. Jusqu\u2019au jour où il découvre pourquoi : son père est Poséidon, le dieu des mers. Accusé d\u2019avoir volé la foudre de Zeus, il n\u2019a que quelques jours pour la retrouver, avant qu\u2019une guerre n\u2019éclate entre les dieux de l\u2019Olympe.</p><p class="curio"><b>Curiosité :</b> Rick Riordan a d\u2019abord inventé ces aventures pour son fils, qui adorait les mythes grecs. Comme lui, Percy est dyslexique et a du mal à tenir en place… et c\u2019est justement ce qui fait de lui un héros.</p><span class="tag">Fantasy · mythologie grecque</span> <span class="tag">Le Livre de Poche Jeunesse</span></div></div>`;
 const livreOvide=`<div class="fiche" style="margin-top:26px"><img class="couvimg" src="couv-ovide.jpg" alt="Couverture : un héros armé d\u2019une épée combat un énorme dragon vert, sur fond rouge"><div><p class="alire">Lecture des 6e · à lire avant février</p><h3>25 métamorphoses d\u2019Ovide</h3><p class="aut">Annie Collognat, d\u2019après Ovide</p><p>Une jeune fille changée en arbre, un garçon changé en fleur, des humains transformés en animaux ou en étoiles… Depuis la création du monde, les dieux de l\u2019Olympe ne cessent de métamorphoser ceux qui les défient ou qu\u2019ils veulent sauver.</p><p class="curio"><b>Curiosité :</b> le poète latin Ovide a écrit <i>Les Métamorphoses</i> il y a plus de 2 000 ans. Beaucoup de nos mots viennent de ses récits : l\u2019<i>arachnide</i> vient d\u2019Arachné, la tisseuse changée en araignée, et le <i>narcisse</i> du jeune Narcisse, amoureux de son reflet.</p><span class="tag">Mythologie gréco-romaine</span> <span class="tag">Le Livre de Poche Jeunesse</span></div></div>`;
-const carteNuits=`<p>Chaque nuit, Shéhérazade raconte une histoire pour sauver sa vie. Entre dans le récit-cadre, puis suis Aladdin, Ali Baba et Sindbad le marin.</p><h3>Les Mille et Une Nuits</h3><a class="btn-n" href="#mille-et-une-nuits">Ouvrir la vitrine</a>`;
+const carteNuits=`<p>Chaque nuit, Shéhérazade raconte une histoire pour sauver sa vie. Entre dans le récit-cadre, puis suis Aladdin, Ali Baba et Sindbad le marin.</p><h3>Les Mille et Une Nuits</h3><a class="btn-n" href="#mille-et-une-nuits">Ouvrir la vitrine</a> <a class="btn-n" href="#epreuve-nuits">Passer l’épreuve</a>`;
 const pages={
 'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},{t:'Vitrine II · Rencontrer des monstres',h:carteJeu+carteGN},'Vitrine III','Vitrine IV','Vitrine V']],
 'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Imaginer, sentir, raisonner',h:carteNuits},'Vitrine II','Vitrine III','Vitrine IV']],
@@ -411,7 +419,7 @@ const pages={
 'salon':['Le salon','Pour les parents et les collègues.',['L’esprit du cabinet','Ressources','Nouvelles du cabinet'],'tasse.jpg','Une tasse de thé pour les visiteurs']};
 document.getElementById('salles-vues').innerHTML=salles.map(s=>{const p=pages[s[0]];return `<section class="vue" id="v-${s[0]}"><div class="wrap tete"><svg aria-hidden="true"><use href="#${s[1]}"/></svg><div><p class="sur">${s[2]} du cabinet</p><h1>${s[3]}</h1><p class="chapo">${s[4]}</p></div>${p[3]?`<figure class="planche"><img src="${p[3]}" alt="Dessin à l\u2019encre de la gardienne : ${p[4]}"><figcaption>${p[4]}</figcaption></figure>`:''}</div><div class="parch band"><div class="wrap"><h2 style="font-size:clamp(30px,4vw,40px)">${p[0]}</h2><p style="font-style:italic;color:#5A5348;margin:8px 0 0">${p[1]}</p><div class="tiroirs">${p[2].map(t=>typeof t==='string'?`<div class="tiroir vide-t"><span class="sc" style="color:var(--prune)">${t}</span><p class="prepa">Vitrine encore vide. La gardienne la remplira bientôt.</p></div>`:`<div class="tiroir plein"><span class="sc" style="color:var(--prune)">${t.t}</span>${t.h}</div>`).join('')}</div></div></div></section>`}).join('');
 
-const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits'];
+const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits','epreuve-nuits'];
 const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 function route(){
@@ -775,6 +783,92 @@ jeu.addEventListener('click',ev=>{
  jeu.querySelector('.choix button,.btn')?.focus({preventScroll:true});
 });
 addEventListener('hashchange',()=>{if(location.hash==='#profil-aventurier'){neuf();vue()}});
+vue();
+}
+</script>
+<script>
+{
+/* Confirmation avant de répondre : un premier toucher sélectionne, « Valider » confirme */
+const ACTS=['c1','c2','nat','rep','q'];
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-act]');if(!b||b.disabled)return;
+ const jeu=b.closest('.quiz');if(!jeu)return;
+ const a=b.dataset.act;
+ const simple=ACTS.includes(a)||(a==='tk'&&!jeu.querySelector('[data-act="verif"]'));
+ if(!simple||b.dataset.ok)return;
+ ev.preventDefault();ev.stopPropagation();
+ jeu.querySelectorAll('.pre').forEach(x=>x.classList.remove('pre'));
+ b.classList.add('pre');b.setAttribute('aria-pressed','true');
+ let v=jeu.querySelector('.valider');
+ if(!v){v=document.createElement('div');v.className='btns valider';v.innerHTML='<button class="btn" type="button" data-valider>Valider ma réponse</button>';
+  const grp=b.closest('.choix,.phr')||b.parentElement;grp.after(v)}
+ v.querySelector('button').focus({preventScroll:true});
+},true);
+document.addEventListener('click',ev=>{
+ const v=ev.target.closest('[data-valider]');if(!v)return;
+ const jeu=v.closest('.quiz'),b=jeu&&jeu.querySelector('.pre');if(!b)return;
+ b.dataset.ok='1';b.classList.remove('pre');b.click();
+});
+}
+</script>
+<script>
+{
+const Q=[
+['Comment appelle-t-on l’histoire de Shéhérazade et du sultan, qui encadre tous les autres contes ?',['le récit-cadre','le récit enchâssé','l’incipit','le merveilleux'],'Le récit-cadre est l’histoire principale : celle de Shéhérazade et du sultan. Tous les autres contes y prennent place.'],
+['Dans le livre, comment reconnaît-on le récit-cadre ?',['il est écrit en italique','il est écrit en gras','il est écrit en majuscules','il est écrit entre parenthèses'],'Le récit-cadre est écrit en italique : on le distingue ainsi des contes racontés par Shéhérazade.'],
+['Que désigne l’incipit ?',['le début d’un récit','la fin d’un récit','le titre d’un récit','le résumé d’un récit'],'L’incipit, c’est le début d’un récit.'],
+['Le mot latin « incipit » signifie…',['« il commence »','« il finit »','« il raconte »','« il écrit »'],'« Incipit » veut dire « il commence » en latin.'],
+['Pourquoi Shéhérazade raconte-t-elle une histoire chaque nuit ?',['pour sauver sa vie et guérir le sultan de sa folie','pour réussir à s’endormir','pour gagner un trésor','pour devenir une célèbre écrivaine'],'Ses contes ont un pouvoir de guérison : ils doivent soigner le sultan de sa folie… et lui sauver la vie.'],
+['Shéhérazade raconte l’histoire de Sindbad, qui raconte à son tour ses aventures. C’est…',['un récit enchâssé','un récit-cadre','un incipit','une fable'],'Une histoire à l’intérieur d’une autre histoire, c’est un récit enchâssé.'],
+['Pour Sindbad, Hindbad est…',['un miroir inversé','un frère jumeau','un ennemi juré','un génie'],'Hindbad est un miroir inversé : il montre ce que Sindbad aurait pu devenir sans ses voyages.'],
+['Lequel de ces portraits correspond à Hindbad ?',['un pauvre porteur qui écoute','un riche marchand qui raconte','un capitaine de navire','un sultan de Bagdad'],'Hindbad est un pauvre porteur, celui qui écoute. Sindbad est le riche marchand, celui qui raconte.'],
+['À quel héros grec Sindbad ressemble-t-il ?',['Ulysse','Hercule','Persée','Achille'],'Comme Ulysse dans L’Odyssée, Sindbad survit grâce à son courage, sa ruse et son intelligence.'],
+['Le géant qui dévore les hommes, dans les voyages de Sindbad, rappelle…',['le cyclope Polyphème','le Minotaure','Méduse','le kraken'],'Comme Polyphème dans L’Odyssée, ce géant enferme et dévore les marins.'],
+['Le merveilleux, dans un récit, c’est…',['la présence d’éléments surnaturels considérés comme normaux','un récit qui raconte des faits réels','un sentiment de grande joie','une histoire sans aucun personnage'],'Dans le merveilleux, le surnaturel paraît normal dans l’univers de l’histoire : un génie, un oiseau géant, une lampe magique…'],
+['Qui a fait connaître les Mille et Une Nuits en France ?',['Antoine Galland','Charles Perrault','Jean de La Fontaine','Victor Hugo'],'Antoine Galland a traduit le recueil en français à partir de 1704.'],
+['Quels contes Galland a-t-il ajoutés au recueil ?',['Aladdin et Ali Baba','Sindbad et Shéhérazade','Le Petit Chaperon rouge et Cendrillon','Le Corbeau et le Renard'],'Aladdin et Ali Baba ne figurent dans aucun manuscrit arabe ancien : Galland les a entendus d’un conteur syrien, Hanna Diyab.']];
+const N=Q.length,jeu=document.getElementById('jeu4');
+const mel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
+let S;
+const neuf=()=>{S={pos:-1,score:0,rep:null,ord:Q.map(()=>mel([0,1,2,3]))}};
+neuf();
+function vue(){
+ let h=`<div class="barre" aria-hidden="true"><i style="width:${Math.max(0,S.pos)/N*100}%"></i></div>`;
+ if(S.pos<0)h+=`<h2>Prête, prêt à conter ?</h2><p class="cons">${N} questions sur le récit-cadre, Shéhérazade et Sindbad. Relis « L’essentiel de la vitrine » si besoin, puis lance-toi !</p><div class="btns"><button class="btn" data-act="go">Commencer l’épreuve</button></div>`;
+ else if(S.pos<N){const q=Q[S.pos],r=S.rep;
+  h+=`<p class="sur" style="color:var(--prune)">Nuit ${S.pos+1} sur ${N}</p><h2>${q[0]}</h2><div class="choix">${S.ord[S.pos].map(k=>`<button data-act="q" data-k="${k}" class="${r===null?'':k===0?'bon':k===r?'faux':''}" ${r===null?'':'disabled'}>${q[1][k]}</button>`).join('')}</div>`;
+  if(r!==null)h+=`<div class="expl" role="status"><b>${r===0?'Bravo !':'Pas tout à fait.'}</b> ${q[2]}</div><div class="btns"><button class="btn" data-act="suiv">${S.pos===N-1?'Voir mon résultat':'Nuit suivante'}</button></div>`;}
+ else{
+  const n=Math.round(S.score/N*5);
+  h+=`<div class="res"><p class="sur" style="color:var(--prune)">Ton résultat</p><p class="score">${S.score} / ${N}</p><span class="fls" role="img" aria-label="${n} bougies sur 5">${[0,1,2,3,4].map(i=>flamme(i<n)).join('')}</span><h2>${S.score>=11?'Shéhérazade elle-même serait fière de toi !':S.score>=8?'Le sultan t’écoute encore… Relis les notions où tu as hésité.':'Retourne dans la vitrine, puis tente une nouvelle nuit.'}</h2>`
+  +`<form class="envoi" id="envoi4"><p class="note"><b>Envoie ton score à la gardienne</b><br>Seule ta professeure verra ton résultat.</p><label for="pn4">Ton prénom et l’initiale de ton nom</label><input id="pn4" maxlength="40" autocomplete="off" placeholder="ex. Léa M." required><label for="cl4">Ta classe</label><select id="cl4" required><option value="">Choisis ta classe…</option><option>6e A</option><option>6e C</option><option>5e A</option></select><div class="btns"><button class="btn" type="submit" id="btEnvoi4">Envoyer mon score</button></div><p class="note" id="etatEnvoi4" role="status"></p></form><div class="btns" style="justify-content:center"><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="rec">Recommencer</button></div></div>`;
+ }
+ jeu.innerHTML=h;
+}
+const ENVOI='https://script.google.com/macros/s/AKfycbzfvD0uP5mCYshQBMVvAcDBVZDEBGTmt31bMiWA2XilPyAAfrFEuLssMkTJRpA2ZlKFoQ/exec';
+jeu.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const pn=document.getElementById('pn4'),cl=document.getElementById('cl4'),bt=document.getElementById('btEnvoi4'),et=document.getElementById('etatEnvoi4');
+ const prenom=pn.value.trim(),classe=cl.value;
+ if(!prenom||!classe){et.textContent='Écris ton prénom et choisis ta classe.';return}
+ bt.disabled=true;et.textContent='Envoi en cours…';
+ fetch(ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:'Les Mille et Une Nuits',score:S.score,sur:N,detail:''})})
+ .then(()=>{et.textContent='Ton score est bien arrivé chez la gardienne. Bravo !';pn.disabled=cl.disabled=true})
+ .catch(()=>{bt.disabled=false;et.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.'});
+});
+jeu.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act;
+ if(a==='go'){S.pos=0;S.rep=null}
+ else if(a==='rec'){neuf();S.pos=0}
+ else if(a==='suiv'){S.pos++;S.rep=null}
+ else if(a==='q'){S.rep=+b.dataset.k;if(S.rep===0)S.score++}
+ vue();
+ if(a!=='q')document.getElementById('v-epreuve-nuits').scrollIntoView();
+ jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),.btn')?.focus({preventScroll:true});
+});
+addEventListener('hashchange',()=>{if(location.hash==='#epreuve-nuits'){neuf();vue()}});
 vue();
 }
 </script>
