@@ -190,6 +190,19 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.galerie h3{font-size:24px;margin:4px 0 8px}.galerie p{font-size:16px;margin:0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}.tags span{font-size:13px;border:1px solid var(--or);color:var(--prune);padding:2px 10px;border-radius:12px}
 .cinq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cinq div{background:var(--parch2);border:1px solid #D8CBAE;border-top:4px solid var(--prune);padding:14px 16px}.cinq b{display:block;font:26px 'IM Fell English',serif;font-weight:400;color:var(--prune)}.cinq span{font-size:16px}
+.familles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fam{position:relative;min-height:170px;font:inherit;color:var(--encre);background:var(--parch2);border:1px solid var(--or);cursor:pointer;padding:18px;text-align:left;perspective:600px}
+.fam .f-recto,.fam .f-verso{display:flex;flex-direction:column;gap:6px;transition:opacity .25s}.fam .f-verso{position:absolute;inset:0;padding:18px;opacity:0;pointer-events:none;background:#EFE3CB;font-size:16px;line-height:1.5}
+.fam[aria-pressed=true] .f-recto{opacity:0;visibility:hidden}.fam .f-verso{z-index:1}.fam[aria-pressed=true] .f-verso{opacity:1}.fam b{font:25px 'IM Fell English',serif;font-weight:400;color:var(--prune)}.fam .sc{color:var(--or);font-size:14px}.fam i{color:#5A5348}.fam em{display:block;margin-top:auto;font-size:15px;color:var(--abs)}
+.credit{font-size:14px;color:#5A5348;font-style:italic;margin-top:6px}.credit a{color:var(--prune)}
+.cid-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}@media(max-width:820px){.cid-zone{grid-template-columns:1fr}}
+.cid-form label{display:block;font-weight:600;font-size:15px;margin:0 0 10px}.cid-form input:not([type=radio]),.cid-form textarea{display:block;width:100%;margin-top:4px;font:16px Lora,Georgia,serif;padding:9px 12px;min-height:44px;border:1px solid #CFC2A6;background:var(--parch2);color:var(--encre)}.cid-form textarea{min-height:64px}
+.cid-form fieldset{border:0;padding:0;margin:0 0 10px}.cid-form legend{font-weight:600;font-size:15px;margin-bottom:4px}.cid-form .r{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin-right:16px;min-height:40px}
+.cid{background:#F7EFDD;border:2px solid var(--prune);border-radius:14px;padding:18px 20px;box-shadow:0 6px 0 #D8CBAE;color:var(--encre)}.cid-h{margin:0;font:13px 'IM Fell English SC',serif;letter-spacing:.12em;color:var(--prune);text-align:center}.cid-t{margin:2px 0 12px;font:24px 'IM Fell English',serif;text-align:center}
+.cid-g{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px}.cid-por{width:120px;height:150px;border:1px dashed var(--prune);display:flex;align-items:center;justify-content:center;font-style:italic;font-size:13px;color:#8A8170;background:#FBF6EC center/cover no-repeat}.cid-emp{width:120px;height:70px;margin-top:10px;border:1px dashed var(--or);display:flex;align-items:flex-end;justify-content:center;font-style:italic;font-size:12px;color:#8A8170;padding-bottom:4px}
+.cid dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0;font-size:15px}.cid dt{font-weight:600;color:var(--prune)}.cid dd{margin:0;border-bottom:1px dotted #B9AC90;min-height:1.4em;overflow-wrap:anywhere}
+.cid-s{margin:14px 0 6px;font-size:15px}.cid-s span{font:italic 24px 'IM Fell English',serif;color:var(--prune)}.cid-mrz{margin:0;font:15px/1.3 'Courier New',monospace;letter-spacing:.08em;overflow:hidden;white-space:nowrap;color:#3D3747}
+@media print{body.imp-carte *{visibility:hidden}body.imp-carte #cidCarte,body.imp-carte #cidCarte *{visibility:visible}body.imp-carte #cidCarte{position:absolute;left:0;top:0;width:150mm}}
 .quiz{max-width:760px;margin:0 auto}
 .barre{height:6px;background:#D8CBAE;margin:10px 0 24px}.barre i{display:block;height:100%;background:var(--abs);transition:width .3s}
 .q h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}
@@ -582,11 +595,26 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <div class="tiroir"><span class="sc" style="color:var(--prune)">Victor Hugo · 1831</span><h3>Quasimodo</h3><p>Le sonneur de Notre-Dame a un visage difforme. La foule se moque de lui ; pourtant, c’est elle qui se conduit avec cruauté.</p><p class="tags"><span>apparence</span></p></div>
 </div>
 
-<h2 class="n-tit">III. Apparence, pouvoirs ou actes ?</h2>
+
+<h2 class="n-tit">III. Les six familles de monstres</h2>
+<p class="n-sous">À connaître : la définition et l’histoire du mot · touche une carte pour la retourner</p>
+<div class="familles">
+<button class="fam" type="button" aria-pressed="false"><span class="f-recto"><span class="sc">Famille 1</span><b>Les gigantesques</b><i>Polyphème</i></span><span class="f-verso"><b>Les gigantesques</b>Êtres d’une taille démesurée.<em>Du grec <i>Gigantes</i>, les Géants, fils de la Terre.</em></span></button>
+<button class="fam" type="button" aria-pressed="false"><span class="f-recto"><span class="sc">Famille 2</span><b>Les hybrides</b><i>les Sirènes</i></span><span class="f-verso"><b>Les hybrides</b>Êtres qui mélangent plusieurs natures.<em>Du latin <i>hybrida</i> : né de deux espèces.</em></span></button>
+<button class="fam" type="button" aria-pressed="false"><span class="f-recto"><span class="sc">Famille 3</span><b>Les prodiges</b><i>Hercule</i></span><span class="f-verso"><b>Les prodiges</b>Êtres aux capacités extraordinaires.<em>Du latin <i>prodigium</i> : signe merveilleux.</em></span></button>
+<button class="fam" type="button" aria-pressed="false"><span class="f-recto"><span class="sc">Famille 4</span><b>Les cruels</b><i>la Barbe bleue</i></span><span class="f-verso"><b>Les cruels</b>Êtres qui font souffrir volontairement.<em>Du latin <i>crudelis</i>, de <i>cruor</i> : le sang versé.</em></span></button>
+<button class="fam" type="button" aria-pressed="false"><span class="f-recto"><span class="sc">Famille 5</span><b>Les effrayants</b><i>Dracula</i></span><span class="f-verso"><b>Les effrayants</b>Êtres qui provoquent la peur.<em>De l’ancien français <i>esfreer</i> : troubler.</em></span></button>
+<button class="fam" type="button" aria-pressed="false"><span class="f-recto"><span class="sc">Famille 6</span><b>Les difformes</b><i>Quasimodo, la créature</i></span><span class="f-verso"><b>Les difformes</b>Êtres dont la forme s’écarte de la normale.<em>Du latin <i>dis-</i> et <i>forma</i> : hors de la forme.</em></span></button>
+</div>
+<p class="curio" style="margin-top:14px"><b>À retenir :</b> un même monstre peut appartenir à plusieurs familles. Polyphème est gigantesque, mais aussi cruel ; les Sirènes sont hybrides, mais aussi effrayantes.</p>
+<p class="credit">Classement des six familles inspiré du jeu de <a href="https://crochetonsnousdanslesbois.fr/" target="_blank" rel="noopener">Crochetons-nous dans les bois</a>.</p>
+<h3 style="font-size:26px;margin:26px 0 6px">Je révise les six familles</h3>
+<div class="quiz" id="jeu10"></div>
+<h2 class="n-tit">IV. Apparence, pouvoirs ou actes ?</h2>
 <p class="n-sous">Un petit jeu pour classer les monstres</p>
 <div class="quiz" id="jeu9"></div>
 
-<h2 class="n-tit">IV. Ma méthode de lecture : les 5 questions</h2>
+<h2 class="n-tit">V. Ma méthode de lecture : les 5 questions</h2>
 <p class="n-sous">Pour comprendre un texte, je pose les bonnes questions</p>
 <div class="cinq">
 <div><b>Qui ?</b><span>Qui parle ? De qui parle-t-on ? Je cherche les noms propres et les métiers.</span></div>
@@ -597,6 +625,32 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 </div>
 <p class="curio" style="margin-top:14px"><b>Le bon réflexe :</b> je réponds aux cinq questions, puis je résume le texte en une ou deux phrases. Si une réponse n’est pas dans le texte, j’écris « le texte ne le dit pas ».</p>
 
+
+<h2 class="n-tit">VI. La carte d’identité de mon monstre</h2>
+<p class="n-sous">Invente ta créature, remplis sa carte, puis imprime-la pour ton bestiaire</p>
+<div class="cid-zone">
+<form class="cid-form" id="cidForm" autocomplete="off">
+<label>Nom<input data-c="nom" maxlength="30"></label>
+<fieldset><legend>Espèce</legend><label class="r"><input type="radio" name="esp" value="réelle"> réelle</label><label class="r"><input type="radio" name="esp" value="imaginaire" checked> imaginaire</label></fieldset>
+<label>Lieu de naissance<input data-c="lieu" maxlength="40"></label>
+<label>Habitat<input data-c="hab" maxlength="40"></label>
+<label>Taille<input data-c="taille" maxlength="30"></label>
+<label>Se nourrit de<input data-c="nour" maxlength="50"></label>
+<label>Signes particuliers<textarea data-c="signes" maxlength="140"></textarea></label>
+<label>Pouvoirs<textarea data-c="pouv" maxlength="140"></textarea></label>
+<label>Signature du monstre<input data-c="sign" maxlength="30"></label>
+<label>Portrait <small>(une photo de ton dessin, facultatif)</small><input type="file" accept="image/*" id="cidImg"></label>
+<p class="note">Rien n’est envoyé : ta carte reste sur ton écran.</p>
+</form>
+<div><div class="cid" id="cidCarte">
+<p class="cid-h">ROYAUME DES MONSTRES · BESTIAIRE OFFICIEL</p><p class="cid-t">Carte d’identité de créature</p>
+<div class="cid-g"><div><div class="cid-por" id="cidPor">Portrait</div><div class="cid-emp">Empreinte</div></div>
+<dl><dt>N°</dt><dd data-v="num"></dd><dt>Nom</dt><dd data-v="nom"></dd><dt>Espèce</dt><dd data-v="esp">imaginaire</dd><dt>Lieu de naissance</dt><dd data-v="lieu"></dd><dt>Habitat</dt><dd data-v="hab"></dd><dt>Taille</dt><dd data-v="taille"></dd><dt>Se nourrit de</dt><dd data-v="nour"></dd><dt>Signes particuliers</dt><dd data-v="signes"></dd><dt>Pouvoirs</dt><dd data-v="pouv"></dd></dl></div>
+<p class="cid-s">Signature du monstre : <span data-v="sign"></span></p>
+<p class="cid-mrz" data-v="mrz">MONSTRE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p></div>
+<div class="btns" style="justify-content:center;margin-top:18px"><button class="btn" type="button" id="cidPrint">Imprimer ma carte</button></div>
+<p class="note" style="text-align:center">L’empreinte se dessine à la main, une fois la carte imprimée.</p></div>
+</div>
 <div class="memo"><p class="sur" style="color:var(--prune);text-align:center">L’essentiel de la vitrine</p><dl>
 <dt>Par son apparence</dt><dd>Polyphème, les Sirènes, Quasimodo : la taille, le corps, le visage sortent de la norme.</dd>
 <dt>Par ses pouvoirs</dt><dd>Les Sirènes, Dracula : des capacités hors du commun.</dd>
@@ -1531,6 +1585,39 @@ jeu.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b|
  else if(a==='q'){S.a=+b.dataset.k;S.r=S.a===S.Q[S.i][1];if(S.r)S.sc++}
  vue();jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),.btn')?.focus({preventScroll:true})});
 vue();
+}
+</script>
+<script>
+{
+/* cartes retournables */
+document.addEventListener('click',e=>{const f=e.target.closest('.fam');if(f)f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')==='true'?'false':'true')});
+/* révision des familles */
+const F=['les gigantesques','les hybrides','les prodiges','les cruels','les effrayants','les difformes'];
+const Q=[['Êtres d’une taille démesurée.',0],['Êtres qui mélangent plusieurs natures.',1],['Êtres aux capacités extraordinaires.',2],['Êtres qui font souffrir volontairement.',3],['Êtres qui provoquent la peur.',4],['Êtres dont la forme s’écarte de la normale.',5],
+['Ce mot vient du grec <i>Gigantes</i>, les Géants, fils de la Terre.',0],['Ce mot vient du latin <i>hybrida</i> : né de deux espèces.',1],['Ce mot vient du latin <i>prodigium</i> : signe merveilleux.',2],['Ce mot vient du latin <i>crudelis</i>, de <i>cruor</i> : le sang versé.',3],['Ce mot vient de l’ancien français <i>esfreer</i> : troubler.',4],['Ce mot vient du latin <i>dis-</i> et <i>forma</i> : hors de la forme.',5]];
+const mel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const jeu=document.getElementById('jeu10');let S;const neuf=()=>{S={i:-1,Q:mel(Q).slice(0,8),sc:0,r:null,a:null}};neuf();
+function vue(){let h='';
+ if(S.i<0)h=`<p class="cons">8 questions : retrouve la famille à partir de sa définition ou de l’histoire de son nom.</p><div class="btns"><button class="btn" data-act="go">Je révise</button></div>`;
+ else if(S.i<S.Q.length){const [t,b]=S.Q[S.i];h=`<div class="barre" aria-hidden="true"><i style="width:${S.i/S.Q.length*100}%"></i></div><p class="conj-q">${t}</p><div class="choix ligne">${F.map((c,k)=>`<button data-act="q" data-k="${k}" class="${S.r===null?'':k===b?'bon':k===S.a?'faux':''}" ${S.r===null?'':'disabled'}>${c}</button>`).join('')}</div>`;
+  if(S.r!==null)h+=`<div class="expl" role="status"><b>${S.r?'Bravo !':'Pas tout à fait.'}</b> C’est la famille des ${F[b].replace('les ','')}.</div><div class="btns"><button class="btn" data-act="suiv">${S.i===S.Q.length-1?'Voir mon résultat':'Question suivante'}</button></div>`;}
+ else h=`<div class="res"><p class="score">${S.sc} / ${S.Q.length}</p><h2>${S.sc===S.Q.length?'Tu connais les six familles sur le bout des griffes !':'Retourne les cartes pour relire, puis recommence.'}</h2><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Recommencer</button></div></div>`;
+ jeu.innerHTML=h}
+jeu.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+ if(a==='go')S.i=0;else if(a==='rec'){neuf();S.i=0}else if(a==='suiv'){S.i++;S.r=null;S.a=null}
+ else if(a==='q'){S.a=+b.dataset.k;S.r=S.a===S.Q[S.i][1];if(S.r)S.sc++}
+ vue();jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),.btn')?.focus({preventScroll:true})});
+vue();
+/* carte d'identité */
+const fo=document.getElementById('cidForm'),ca=document.getElementById('cidCarte');
+const num=String(Math.floor(Math.random()*9000)+1000);
+const set=(k,v)=>{const d=ca.querySelector(`[data-v="${k}"]`);if(d)d.textContent=v};
+set('num',num);
+const maj=()=>{fo.querySelectorAll('[data-c]').forEach(i=>set(i.dataset.c,i.value.trim()));const e=fo.querySelector('input[name=esp]:checked');set('esp',e?e.value:'');
+ const n=(fo.querySelector('[data-c=nom]').value||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]+/g,'<');set('mrz',('MONSTRE<<'+n+'<'.repeat(40)).slice(0,44))};
+fo.addEventListener('input',maj);fo.addEventListener('change',maj);fo.addEventListener('submit',e=>e.preventDefault());maj();
+document.getElementById('cidImg').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const p=document.getElementById('cidPor');p.style.backgroundImage=`url("${URL.createObjectURL(f)}")`;p.textContent=''});
+document.getElementById('cidPrint').addEventListener('click',()=>{document.body.classList.add('imp-carte');window.print();setTimeout(()=>document.body.classList.remove('imp-carte'),500)});
 }
 </script>
 </body>
