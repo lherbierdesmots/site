@@ -122,6 +122,27 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .pf-bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2em;gap:10px;align-items:center;max-width:520px;margin:6px auto;text-align:left;font-size:15px}
 .pf-bar i{display:block;height:10px;background:#D8CBAE}.pf-bar i b{display:block;height:100%;background:var(--prune)}
 .pf-deux{margin-top:18px;font-size:17px}
+.nuits{max-width:980px}
+.n-tit{font-size:clamp(28px,3.6vw,38px);margin:44px 0 4px}
+.n-sous{font-style:italic;color:#5A5348;margin:0 0 18px}
+.frise{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;border-top:2px solid var(--or);padding-top:4px}
+.frise li{position:relative;padding:18px 0 0}.frise li::before{content:'';position:absolute;top:-11px;left:0;width:14px;height:14px;border-radius:50%;background:var(--or);border:3px solid var(--parch)}
+.frise .sc{color:var(--prune);font-size:15px}.frise h3{font-size:24px;margin:4px 0 6px}.frise p{margin:0;font-size:16px;line-height:1.6}
+.n-imgs{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;margin:26px 0 18px}
+.n-fig{margin:24px auto;max-width:360px;border:1px solid var(--or);outline:1px solid var(--or);outline-offset:6px;background:var(--parch2)}
+.n-imgs .n-fig{margin:6px;flex:1 1 240px}
+.n-fig img{display:block;width:100%;height:auto}.n-fig figcaption{font:italic 14px 'IM Fell English',serif;color:#5A5348;padding:8px 12px;text-align:center}
+.n-large{max-width:560px}
+.n-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.n-contes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.n-duo h3,.n-contes h3,.n-sind h3{font-size:25px;margin:6px 0 8px}.nuits .tiroir p,.notion p{font-size:16.5px;line-height:1.65;margin:0}
+.notion{background:#EFE3CB;border:1px solid var(--or);border-left:5px solid var(--prune);padding:20px 22px}.notion .sc{color:var(--prune);font-size:14px;letter-spacing:.1em}
+.n-sind{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}.n-sind .n-fig{margin:6px auto}
+.miroir{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}.miroir th{font:22px 'IM Fell English',serif;color:var(--prune);padding:6px;border-bottom:1px solid var(--or)}
+.miroir td{text-align:center;padding:7px 6px;border-bottom:1px solid #E3D7BD}.miroir td:nth-child(2){color:var(--or);width:2em}
+.memo{margin-top:44px;border:1px solid var(--or);outline:1px solid var(--or);outline-offset:6px;padding:24px clamp(16px,4vw,36px);background:var(--parch2)}
+.memo dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px;margin:12px 0 0}.memo dt{font:22px 'IM Fell English',serif;color:var(--prune)}.memo dd{margin:0;font-size:16.5px;align-self:center}
+@media(max-width:700px){.n-sind{grid-template-columns:1fr}.memo dl{grid-template-columns:1fr;gap:2px}.memo dd{margin-bottom:10px}}
 .quiz{max-width:760px;margin:0 auto}
 .barre{height:6px;background:#D8CBAE;margin:10px 0 24px}.barre i{display:block;height:100%;background:var(--abs);transition:width .3s}
 .q h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}
@@ -277,7 +298,84 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-lanterne"/></svg><div><p class="sur">Salle des 6e · Vitrine I</p><h1>Quel est ton profil d’aventurier ?</h1><p class="chapo">Huit questions pour découvrir quel personnage de l’aventure te ressemble</p></div></div>
 <div class="parch band"><div class="wrap"><div class="quiz" id="jeu3"></div><p style="text-align:center;margin-top:32px"><a href="#salle-6e" style="color:var(--prune)">Retour à la Salle des 6e</a></p></div></div>
 </section>
+<!-- VITRINE 5e : LES MILLE ET UNE NUITS -->
+<section class="vue" id="v-mille-et-une-nuits">
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-sablier"/></svg><div><p class="sur">Salle des 5e · Vitrine I</p><h1>Les Mille et Une Nuits</h1><p class="chapo">Imaginer, sentir, raisonner : des histoires pour plaire et instruire</p></div>
+<figure class="planche"><img src="nuits-sheherazade.jpg" alt="Shéhérazade, assise sur des coussins, raconte une histoire au sultan"><figcaption>Shéhérazade et le sultan</figcaption></figure></div>
+
+<div class="parch band"><div class="wrap nuits">
+<p class="mot" style="text-align:left;margin:0 0 8px">Chaque nuit, pour sauver sa vie, Shéhérazade raconte une histoire au sultan. Et chaque nuit, elle s’arrête au moment le plus palpitant… pour que le sultan veuille entendre la suite le lendemain.</p>
+
+<h2 class="n-tit">I. Un recueil venu d’Orient</h2>
+<p class="n-sous">Un recueil de contes d’origines diverses</p>
+<ol class="frise">
+<li><span class="sc">Les origines</span><h3>De l’Inde à la Perse</h3><p>Les récits les plus anciens viennent d’Inde. Transmis oralement par les marchands au fil de leurs voyages, ils traversent la Perse (l’Iran actuel) et le monde arabe en s’enrichissant de nouvelles histoires.</p></li>
+<li><span class="sc">Un recueil anonyme</span><h3>Bagdad et l’Égypte</h3><p>D’origine indo-persane, ces contes sont adoptés par la culture arabe. Le recueil, sans auteur connu, s’enrichit au fil du temps des cycles de Bagdad et des récits égyptiens.</p></li>
+<li><span class="sc">XVe siècle</span><h3>Le plus ancien manuscrit</h3><p>Cette copie en trois volumes, qui contient le récit-cadre de Shéhérazade, est la plus ancienne conservée. C’est à partir d’elle qu’Antoine Galland traduira les <i>Nuits</i>.</p></li>
+<li><span class="sc">XVIIIe siècle</span><h3>L’arrivée en Occident</h3><p>Le Français Antoine Galland traduit le recueil à partir de 1704. Il y ajoute de nouveaux contes, qui deviendront les plus célèbres : les aventures d’Aladdin et d’Ali Baba.</p></li>
+</ol>
+<div class="n-imgs">
+<figure class="n-fig"><img src="nuits-manuscrit.jpg" alt="Un manuscrit arabe ancien ouvert, écrit à l’encre noire et rouge"><figcaption>Le manuscrit de Galland, XVe siècle</figcaption></figure>
+<figure class="n-fig"><img src="nuits-galland.jpg" alt="Portrait d’Antoine Galland, coiffé d’un turban blanc"><figcaption>Antoine Galland (1646-1715)</figcaption></figure>
+</div>
+<p class="curio"><b>Curiosité :</b> Aladdin et Ali Baba ne figurent dans aucun manuscrit arabe ancien. Galland les a entendus de la bouche d’un conteur syrien, Hanna Diyab, puis les a écrits en français.</p>
+
+<h2 class="n-tit">II. La structure du recueil</h2>
+<p class="n-sous">Le fonctionnement littéraire des <i>Mille et Une Nuits</i></p>
+<div class="n-duo">
+<div class="notion"><span class="sc">Je retiens</span><h3>Le récit-cadre</h3><p>Les <i>Mille et Une Nuits</i> sont construites autour d’un récit-cadre : l’histoire de Shéhérazade et du sultan sert de cadre aux nombreux récits racontés pendant 1001 nuits. Dans le livre, il est écrit en italique.</p></div>
+<div class="notion"><span class="sc">Je retiens</span><h3>L’incipit</h3><p>Du latin <i>incipit</i>, « il commence » : l’incipit désigne tout simplement le début d’un récit.</p></div>
+</div>
+<figure class="n-fig n-large"><img src="nuits-carre.jpg" alt="Le sultan assis sur des coussins écoute Shéhérazade, à la lueur d’une lampe"><figcaption>Illustration de Léon Carré (1926-1932)</figcaption></figure>
+
+<h2 class="n-tit">III. Shéhérazade</h2>
+<p class="n-sous">La conteuse, une héroïne idéale</p>
+<div class="n-duo">
+<div class="tiroir"><h3>L’héroïne idéale</h3><p>Dans le récit-cadre, Shéhérazade apparaît comme celle qui va sauver les autres. Ses qualités exceptionnelles, présentées par accumulation, la distinguent tout de suite et annoncent son rôle.</p></div>
+<div class="tiroir"><h3>Le pouvoir de la parole</h3><p>Ses contes ne sont pas des récits ordinaires : ils ont un effet bénéfique, presque un pouvoir de guérison. Ils doivent soigner le sultan de sa folie, tout en captivant le lecteur.</p></div>
+</div>
+<figure class="n-fig" style="max-width:280px"><img src="nuits-egypte.jpg" alt="Miniature d’un manuscrit égyptien : deux personnages dans un palais"><figcaption>Manuscrit égyptien, 1640</figcaption></figure>
+
+<h2 class="n-tit">IV. Les contes de la vitrine</h2>
+<div class="n-contes">
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Conte I</span><h3>Aladdin ou la lampe merveilleuse</h3><p>Un jeune garçon pauvre découvre une lampe magique… et le génie qui l’habite.</p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Conte II</span><h3>Ali Baba et les quarante voleurs</h3><p>Un bûcheron surprend le secret d’une caverne remplie de trésors : « Sésame, ouvre-toi ! »</p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Conte III</span><h3>Sindbad le marin</h3><p>Un marchand de Bagdad raconte ses sept voyages extraordinaires.</p></div>
+</div>
+
+<h2 class="n-tit">V. Sindbad le marin</h2>
+<p class="n-sous">Le récit enchâssé et le miroir inversé</p>
+<div class="n-sind">
+<div>
+<div class="notion"><span class="sc">Je retiens</span><h3>Le récit enchâssé</h3><p>Shéhérazade raconte l’histoire de Sindbad, qui raconte à son tour ses aventures : c’est un récit enchâssé, une histoire à l’intérieur d’une autre histoire.</p></div>
+<div class="tiroir" style="margin-top:18px"><h3>La figure du double</h3><p>Hindbad, pauvre porteur, s’oppose à Sindbad, devenu riche. Hindbad est un miroir de Sindbad, mais un miroir inversé : il représente ce que Sindbad aurait pu être sans ses voyages.</p>
+<table class="miroir"><thead><tr><th>Hindbad</th><th></th><th>Sindbad</th></tr></thead><tbody>
+<tr><td>pauvre</td><td>↔</td><td>riche</td></tr><tr><td>porteur</td><td>↔</td><td>marchand</td></tr><tr><td>vie pénible</td><td>↔</td><td>vie prospère</td></tr><tr><td>celui qui écoute</td><td>↔</td><td>celui qui raconte</td></tr></tbody></table></div>
+</div>
+<figure class="n-fig"><img src="nuits-sindbad.jpg" alt="Sindbad, minuscule, au fond d’une vallée peuplée d’immenses serpents"><figcaption>Sindbad dans la vallée des serpents</figcaption></figure>
+</div>
+
+<h2 class="n-tit">VI. Sindbad, un héros voyageur</h2>
+<p class="n-sous">Un parcours initiatique entre réalisme et merveilleux</p>
+<div class="n-contes">
+<div class="tiroir"><h3>Un marchand voyageur</h3><p>Sindbad est un marchand de Bagdad qui raconte ses propres voyages. Il part à la découverte du monde et affronte de nombreuses épreuves merveilleuses.</p></div>
+<div class="tiroir"><h3>La figure d’Ulysse</h3><p>Comme Ulysse dans <i>L’Odyssée</i>, Sindbad doit faire preuve de courage, de ruse et d’intelligence pour survivre. Le géant qui dévore les hommes rappelle le cyclope Polyphème.</p></div>
+<div class="notion"><span class="sc">Je retiens</span><h3>Le merveilleux</h3><p>Dans un récit, le merveilleux est la présence d’événements, de lieux ou d’êtres surnaturels, considérés comme normaux dans l’univers de l’histoire.</p></div>
+</div>
+
+<div class="memo"><p class="sur" style="color:var(--prune);text-align:center">L’essentiel de la vitrine</p><dl>
+<dt>Récit-cadre</dt><dd>L’histoire principale qui encadre toutes les autres : Shéhérazade et le sultan.</dd>
+<dt>Incipit</dt><dd>Le début d’un récit.</dd>
+<dt>Récit enchâssé</dt><dd>Une histoire racontée à l’intérieur d’une autre histoire.</dd>
+<dt>Figure du double</dt><dd>Un personnage qui ressemble à un autre, ou qui en est l’inverse, comme Hindbad et Sindbad.</dd>
+<dt>Merveilleux</dt><dd>Le surnaturel qui paraît normal dans l’univers de l’histoire.</dd></dl></div>
+
+<figure class="n-fig n-large"><img src="nuits-orient.jpg" alt="Une ville d’Orient au crépuscule, vue depuis une terrasse ombragée"><figcaption>Une ville d’Orient au crépuscule</figcaption></figure>
+<p style="text-align:center;margin-top:32px"><a href="#salle-5e" style="color:var(--prune)">Retour à la Salle des 5e</a></p>
+</div></div>
+</section>
 </main>
+
 
 <footer>L’Herbier des mots · cabinet de curiosités littéraires · Français 6e et 5e</footer>
 
@@ -302,9 +400,10 @@ const carteAventure=`<p>Michael, Kensuké, Robinson ou Stella : et toi, quel ave
 const livreKensuke=`<div class="fiche" style="margin-top:26px"><img class="couvimg" src="couv-kensuke.jpg" alt="Couverture : un garçon en marinière et sa chienne, cachés dans la végétation, regardent un homme sur la plage"><div><h3>Le Royaume de Kensuké</h3><p class="aut">Michael Morpurgo</p><p>Michael, onze ans, fait le tour du monde en voilier avec ses parents et sa chienne Stella. Une nuit de tempête, il passe par-dessus bord et se réveille sur une île… qui n\u2019est pas aussi déserte qu\u2019elle en a l\u2019air.</p><p class="curio"><b>Curiosité :</b> le roman a été adapté en film d\u2019animation en 2023.</p><span class="tag">Roman d\u2019aventure</span> <span class="tag">Folio Junior</span></div></div>`;
 const livrePercy=`<div class="fiche"><img class="couvimg" src="couv-percy.jpg" alt="Couverture : un garçon brandit une épée sous un ciel d\u2019orage zébré d\u2019éclairs, au-dessus de New York"><div><p class="alire">Lecture des 6e · à lire pour le 11\u00a0janvier</p><h3>Percy Jackson et le Voleur de foudre</h3><p class="aut">Rick Riordan · tome 1</p><p>Percy, douze ans, se fait renvoyer de toutes ses écoles. Jusqu\u2019au jour où il découvre pourquoi : son père est Poséidon, le dieu des mers. Accusé d\u2019avoir volé la foudre de Zeus, il n\u2019a que quelques jours pour la retrouver, avant qu\u2019une guerre n\u2019éclate entre les dieux de l\u2019Olympe.</p><p class="curio"><b>Curiosité :</b> Rick Riordan a d\u2019abord inventé ces aventures pour son fils, qui adorait les mythes grecs. Comme lui, Percy est dyslexique et a du mal à tenir en place… et c\u2019est justement ce qui fait de lui un héros.</p><span class="tag">Fantasy · mythologie grecque</span> <span class="tag">Le Livre de Poche Jeunesse</span></div></div>`;
 const livreOvide=`<div class="fiche" style="margin-top:26px"><img class="couvimg" src="couv-ovide.jpg" alt="Couverture : un héros armé d\u2019une épée combat un énorme dragon vert, sur fond rouge"><div><p class="alire">Lecture des 6e · à lire avant février</p><h3>25 métamorphoses d\u2019Ovide</h3><p class="aut">Annie Collognat, d\u2019après Ovide</p><p>Une jeune fille changée en arbre, un garçon changé en fleur, des humains transformés en animaux ou en étoiles… Depuis la création du monde, les dieux de l\u2019Olympe ne cessent de métamorphoser ceux qui les défient ou qu\u2019ils veulent sauver.</p><p class="curio"><b>Curiosité :</b> le poète latin Ovide a écrit <i>Les Métamorphoses</i> il y a plus de 2 000 ans. Beaucoup de nos mots viennent de ses récits : l\u2019<i>arachnide</i> vient d\u2019Arachné, la tisseuse changée en araignée, et le <i>narcisse</i> du jeune Narcisse, amoureux de son reflet.</p><span class="tag">Mythologie gréco-romaine</span> <span class="tag">Le Livre de Poche Jeunesse</span></div></div>`;
+const carteNuits=`<p>Chaque nuit, Shéhérazade raconte une histoire pour sauver sa vie. Entre dans le récit-cadre, puis suis Aladdin, Ali Baba et Sindbad le marin.</p><h3>Les Mille et Une Nuits</h3><a class="btn-n" href="#mille-et-une-nuits">Ouvrir la vitrine</a>`;
 const pages={
 'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},{t:'Vitrine II · Rencontrer des monstres',h:carteJeu+carteGN},'Vitrine III','Vitrine IV','Vitrine V']],
-'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',['Vitrine I','Vitrine II','Vitrine III','Vitrine IV']],
+'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Imaginer, sentir, raisonner',h:carteNuits},'Vitrine II','Vitrine III','Vitrine IV']],
 'herbier':['Les établis de l’atelier','Chaque mot y sera démonté, observé, puis épinglé.',[{t:'Spécimens de grammaire',h:carteJeu+carteGN},'Spécimens d’orthographe','Spécimens de vocabulaire']],
 'bibliotheque':['Les rayonnages','Les livres arriveront un à un.',[{t:'Coups de cœur',h:livrePercy+livreOvide+livreFantomes.replace('class="fiche"','class="fiche" style="margin-top:26px"')+livreKensuke},'Défis lecture',{t:'Pour les curieux',h:livreEnchanteur}],'crane.jpg','La lectrice et son secret'],
 'atelier':['Les tables de travail','L’encre est prête, les feuilles attendent.',['Ateliers d’écriture','Jeux d’écriture','Textes des élèves']],
@@ -312,7 +411,7 @@ const pages={
 'salon':['Le salon','Pour les parents et les collègues.',['L’esprit du cabinet','Ressources','Nouvelles du cabinet'],'tasse.jpg','Une tasse de thé pour les visiteurs']};
 document.getElementById('salles-vues').innerHTML=salles.map(s=>{const p=pages[s[0]];return `<section class="vue" id="v-${s[0]}"><div class="wrap tete"><svg aria-hidden="true"><use href="#${s[1]}"/></svg><div><p class="sur">${s[2]} du cabinet</p><h1>${s[3]}</h1><p class="chapo">${s[4]}</p></div>${p[3]?`<figure class="planche"><img src="${p[3]}" alt="Dessin à l\u2019encre de la gardienne : ${p[4]}"><figcaption>${p[4]}</figcaption></figure>`:''}</div><div class="parch band"><div class="wrap"><h2 style="font-size:clamp(30px,4vw,40px)">${p[0]}</h2><p style="font-style:italic;color:#5A5348;margin:8px 0 0">${p[1]}</p><div class="tiroirs">${p[2].map(t=>typeof t==='string'?`<div class="tiroir vide-t"><span class="sc" style="color:var(--prune)">${t}</span><p class="prepa">Vitrine encore vide. La gardienne la remplira bientôt.</p></div>`:`<div class="tiroir plein"><span class="sc" style="color:var(--prune)">${t.t}</span>${t.h}</div>`).join('')}</div></div></div></section>`}).join('');
 
-const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier'];
+const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits'];
 const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 function route(){
