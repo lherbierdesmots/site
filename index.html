@@ -289,13 +289,13 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <!-- ÉPREUVE : LE GROUPE NOMINAL -->
 <section class="vue" id="v-epreuve-groupe-nominal">
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve du groupe nominal</h1><p class="chapo">Une épreuve de héros contre les monstres de la grammaire</p></div></div>
-<div class="parch band"><div class="wrap"><div class="quiz" id="jeu2"></div><p style="text-align:center;margin-top:32px"><a href="#herbier" style="color:var(--prune)">Retour à l’Atelier des mots</a></p></div></div>
+<div class="parch band"><div class="wrap"><div class="quiz" id="jeu2"></div><p style="text-align:center;margin-top:32px"><a href="#salle-6e" style="color:var(--prune)">Retour à la Salle des 6e</a></p></div></div>
 </section>
 
 <!-- ÉPREUVE : JUXTAPOSITION ET COORDINATION -->
 <section class="vue" id="v-epreuve-juxtaposition">
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 6e</p><h1>L’épreuve de la juxtaposition et de la coordination</h1><p class="chapo">Une épreuve de héros contre les monstres de la grammaire</p></div></div>
-<div class="parch band"><div class="wrap"><div class="quiz" id="jeu"></div><p style="text-align:center;margin-top:32px"><a href="#herbier" style="color:var(--prune)">Retour à l’Atelier des mots</a></p></div></div>
+<div class="parch band"><div class="wrap"><div class="quiz" id="jeu"></div><p style="text-align:center;margin-top:32px"><a href="#salle-6e" style="color:var(--prune)">Retour à la Salle des 6e</a></p></div></div>
 </section>
 <!-- TEST : PROFIL D'AVENTURIER -->
 <section class="vue" id="v-profil-aventurier">
@@ -387,7 +387,7 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <!-- ÉPREUVE 5e : DE LA PHRASE COMPLEXE À LA SUBORDINATION -->
 <section class="vue" id="v-epreuve-phrase-5e">
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-fiole"/></svg><div><p class="sur">Atelier des mots · Salle des 5e</p><h1>L’épreuve du chevalier : de la phrase complexe à la subordination</h1><p class="chapo">Sept épreuves pour gagner ton adoubement</p></div></div>
-<div class="parch band"><div class="wrap"><div class="quiz" id="jeu5"></div><p style="text-align:center;margin-top:32px"><a href="#herbier" style="color:var(--prune)">Retour à l’Atelier des mots</a></p></div></div>
+<div class="parch band"><div class="wrap"><div class="quiz" id="jeu5"></div><p style="text-align:center;margin-top:32px"><a href="#salle-5e" style="color:var(--prune)">Retour à la Salle des 5e</a></p></div></div>
 </section>
 <!-- VITRINE 5e : CHEVALIERS, ENCHANTEMENTS ET QUÊTE DU GRAAL -->
 <section class="vue" id="v-moyen-age">
@@ -468,9 +468,9 @@ const livreOvide=`<div class="fiche" style="margin-top:26px"><img class="couvimg
 const carteNuits=`<p>Chaque nuit, Shéhérazade raconte une histoire pour sauver sa vie. Entre dans le récit-cadre, puis suis Aladdin, Ali Baba et Sindbad le marin.</p><h3>Les Mille et Une Nuits</h3><a class="btn-n" href="#mille-et-une-nuits">Ouvrir la vitrine</a> <a class="btn-n" href="#epreuve-nuits">Passer l’épreuve</a>`;
 const carte5e=`<h3 style="margin-top:18px">5e · L’épreuve du chevalier : de la phrase complexe à la subordination</h3><a class="btn-n" href="#epreuve-phrase-5e">Entrer</a>`;
 const pages={
-'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},{t:'Vitrine II · Rencontrer des monstres',h:carteJeu+carteGN},'Vitrine III','Vitrine IV','Vitrine V']],
-'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Imaginer, sentir, raisonner',h:carteNuits},'Vitrine II','Vitrine III','Vitrine IV']],
-'herbier':['Les établis de l’atelier','Chaque mot y sera démonté, observé, puis épinglé.',[{t:'Spécimens de grammaire',h:carteJeu+carteGN+carte5e},'Spécimens d’orthographe','Spécimens de vocabulaire']],
+'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},{t:'Vitrine II · Rencontrer des monstres',h:'<p class="prepa">La gardienne prépare cette vitrine.</p>'},'Vitrine III','Vitrine IV','Vitrine V',{t:'Atelier des mots · 6e',h:carteJeu+carteGN}]],
+'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Imaginer, sentir, raisonner',h:carteNuits},'Vitrine II','Vitrine III','Vitrine IV',{t:'Atelier des mots · 5e',h:carte5e.replace('5e · ','').replace(' style="margin-top:18px"','')}]],
+'herbier':['Les établis de l’atelier','Chaque mot y sera démonté, observé, puis épinglé.',[{t:'Spécimens de grammaire',h:'<p>Les épreuves de grammaire sont rangées dans l’Atelier des mots de chaque salle.</p><a class="btn-n" href="#salle-6e">Salle des 6e</a> <a class="btn-n" href="#salle-5e">Salle des 5e</a>'},'Spécimens d’orthographe','Spécimens de vocabulaire']],
 'bibliotheque':['Les rayonnages','Les livres arriveront un à un.',[{t:'Coups de cœur',h:livrePercy+livreOvide+livreFantomes.replace('class="fiche"','class="fiche" style="margin-top:26px"')+livreKensuke},'Défis lecture',{t:'Pour les curieux',h:livreEnchanteur}],'crane.jpg','La lectrice et son secret'],
 'atelier':['Les tables de travail','L’encre est prête, les feuilles attendent.',['Ateliers d’écriture','Jeux d’écriture','Textes des élèves']],
 'passage-secret':['Les chemins du passage','On y avancera pas à pas.',['Fiches méthode','Leçons à écouter','Parcours pas à pas']],
