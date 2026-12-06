@@ -182,6 +182,14 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .onglets a[aria-current]{background:var(--prune);color:var(--parch);border-color:var(--prune)}.onglets .o-hall{margin-left:auto;border:0;font-family:Lora,serif;font-style:italic;font-size:15px}
 .imp-tab{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.imp-tab h3{font-size:24px;margin:4px 0 6px}.imp-tab p{font-size:17px;line-height:1.7}.imp-tab b{color:var(--carmin)}
 .imp-term td{padding:4px 14px 4px 0;font-size:17px}.ex-imp{margin-top:10px!important;font-family:'IM Fell English',serif;font-style:italic;font-size:19px!important;color:var(--prune)}.ex-imp u{text-decoration-color:var(--carmin);text-decoration-thickness:2px}
+.arbre{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:16px}
+.branche{border-left:3px solid var(--abs);padding:0 0 4px 16px;position:relative}.branche::before{content:'';position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--abs)}
+.racine{font:26px 'IM Fell English',serif;font-style:italic;color:var(--prune);margin:0 0 8px}.racine small{display:block;font:14px Lora,serif;font-style:normal;color:#5A5348}
+.branche details{background:var(--parch2);border:1px solid #D8CBAE;margin:8px 0;border-radius:0 18px 0 18px}.branche summary{cursor:pointer;padding:10px 14px;min-height:44px;font:20px 'IM Fell English',serif;color:var(--encre);list-style:none}.branche summary::before{content:'🍃 ';font-size:15px}.branche details[open] summary{color:var(--abs)}
+.branche details p{margin:0;padding:0 14px 12px;font-size:16px}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.galerie h3{font-size:24px;margin:4px 0 8px}.galerie p{font-size:16px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}.tags span{font-size:13px;border:1px solid var(--or);color:var(--prune);padding:2px 10px;border-radius:12px}
+.cinq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cinq div{background:var(--parch2);border:1px solid #D8CBAE;border-top:4px solid var(--prune);padding:14px 16px}.cinq b{display:block;font:26px 'IM Fell English',serif;font-weight:400;color:var(--prune)}.cinq span{font-size:16px}
 .quiz{max-width:760px;margin:0 auto}
 .barre{height:6px;background:#D8CBAE;margin:10px 0 24px}.barre i{display:block;height:100%;background:var(--abs);transition:width .3s}
 .q h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}
@@ -533,7 +541,73 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-plume"/></svg><div><p class="sur">Salle des 6e · L’Atelier des verbes</p><h1>L’atelier de l’imparfait</h1><p class="chapo">Quatre épreuves pour maîtriser le temps des contes</p></div></div>
 <div class="parch band"><div class="wrap"><div class="quiz" id="jeu8"></div><p style="text-align:center;margin-top:32px"><a href="#imparfait-6e" style="color:var(--prune)">Relire la leçon</a> · <a href="#salle-6e-conjugaison" style="color:var(--prune)">Retour à l’Atelier des verbes</a></p></div></div>
 </section>
+<!-- 6e VITRINE II : RENCONTRER DES MONSTRES -->
+<section class="vue" id="v-monstres-6e">
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-lanterne"/></svg><div><p class="sur">Salle des 6e · Vitrine II</p><h1>Rencontrer des monstres</h1><p class="chapo">Le héros face au monstre, le monstre face aux hommes</p></div></div>
+<div class="parch band"><div class="wrap nuits">
+<div class="notion" style="text-align:center"><span class="sc">La grande question de la vitrine</span><h3 style="font-size:clamp(24px,3vw,30px)">Qu’est-ce qui fait d’un être un monstre : son apparence, ses pouvoirs ou ses actes ?</h3></div>
+
+<h2 class="n-tit">I. L’arbre du monstre</h2>
+<p class="n-sous">Touche chaque feuille pour découvrir le mot et son sens</p>
+<p>Le mot <b>monstre</b> vient du latin <i>monstrum</i> : un <b>prodige</b>, un signe extraordinaire envoyé par les dieux pour <b>avertir</b> les hommes. Il est lié au verbe <i>monere</i>, « avertir », et les Anciens le rapprochaient de <i>monstrare</i>, « montrer » : le monstre, c’est ce que l’on montre du doigt.</p>
+<div class="arbre">
+<div class="branche"><p class="racine">monstrum<small>le prodige · radical <b>monstr-</b></small></p>
+<details><summary>monstrueux</summary><p>Adjectif : qui a l’aspect d’un monstre, ou qui est d’une cruauté horrible.</p></details>
+<details><summary>monstrueusement</summary><p>Adverbe : d’une manière monstrueuse, énormément.</p></details>
+<details><summary>la monstruosité</summary><p>Nom : le caractère de ce qui est monstrueux.</p></details></div>
+<div class="branche"><p class="racine">monere<small>avertir · radical <b>-mon-</b></small></p>
+<details><summary>une prémonition</summary><p>Le pressentiment de ce qui va arriver : une sorte d’avertissement sur l’avenir.</p></details>
+<details><summary>un monument</summary><p>Une construction qui fait penser à quelqu’un ou à quelque chose, pour ne pas l’oublier.</p></details>
+<details><summary>admonester</summary><p>Mot de défi : faire de sévères reproches à quelqu’un, l’avertir de ne pas recommencer.</p></details></div>
+<div class="branche"><p class="racine">monstrare<small>montrer · radical <b>-montr-</b></small></p>
+<details><summary>montrer</summary><p>Faire voir, indiquer.</p></details>
+<details><summary>démontrer</summary><p>Prouver par un raisonnement. Le nom : une <b>démonstration</b>.</p></details>
+<details><summary>une remontrance</summary><p>Un reproche : on « montre » à quelqu’un sa faute.</p></details>
+<details><summary>une montre</summary><p>L’objet qui « montre » l’heure !</p></details></div>
+</div>
+<div class="n-duo" style="margin-top:20px">
+<div class="tiroir"><h3>Le mot aujourd’hui : trois sens</h3><p>1. Un être fantastique effrayant : <i>le monstre du loch Ness</i>.<br>2. Une personne d’une grande cruauté : <i>ce tyran est un monstre</i>.<br>3. Familier, énorme : <i>un succès monstre</i>.</p></div>
+<div class="notion"><span class="sc">Curiosité</span><h3>Le monstre en grec</h3><p>En grec, <i>teras</i> désigne à la fois le monstre et le prodige. La <b>tératologie</b> est la science qui étudie les monstres. Quant au <b>kraken</b>, c’est un monstre marin géant des légendes norvégiennes.</p></div>
+</div>
+
+<h2 class="n-tit">II. La galerie des monstres</h2>
+<p class="n-sous">Les créatures rencontrées pendant la période</p>
+<div class="galerie">
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Jules Verne · 1901</span><h3>Le serpent de mer</h3><p>Au loin, une forme bouge sur la mer. Les marins n’osent pas la nommer : le monstre fait d’autant plus peur qu’on ne le voit pas clairement.</p><p class="tags"><span>apparence</span></p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Homère · L’Odyssée</span><h3>Polyphème le cyclope</h3><p>Haut comme une montagne, un seul œil au milieu du front, il dévore les compagnons d’Ulysse. Ulysse le vainc par la ruse : il se fait appeler « Personne ».</p><p class="tags"><span>apparence</span><span>actes</span></p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Homère · L’Odyssée</span><h3>Les Sirènes</h3><p>Mi-femmes mi-oiseaux, elles ensorcellent les marins par leur chant et prétendent connaître le passé, le présent et l’avenir.</p><p class="tags"><span>apparence</span><span>pouvoirs</span></p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Perrault · 1697</span><h3>La Barbe bleue</h3><p>Ce n’est pas une créature fantastique, mais un homme. Sa monstruosité ne vient pas de sa barbe : elle vient de ses crimes.</p><p class="tags"><span>actes</span></p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Bram Stoker · 1897</span><h3>Dracula</h3><p>Teint pâle, dents pointues, ongles longs, poils au creux des mains : chaque détail du portrait fait deviner le vampire avant même qu’il soit nommé.</p><p class="tags"><span>apparence</span><span>pouvoirs</span></p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Mary Shelley · 1818</span><h3>La créature de Frankenstein</h3><p>Fabriquée par un savant, rejetée à cause de son apparence, elle n’avait encore rien fait de mal. Attention : Frankenstein est le nom du créateur, pas de la créature.</p><p class="tags"><span>apparence</span></p></div>
+<div class="tiroir"><span class="sc" style="color:var(--prune)">Victor Hugo · 1831</span><h3>Quasimodo</h3><p>Le sonneur de Notre-Dame a un visage difforme. La foule se moque de lui ; pourtant, c’est elle qui se conduit avec cruauté.</p><p class="tags"><span>apparence</span></p></div>
+</div>
+
+<h2 class="n-tit">III. Apparence, pouvoirs ou actes ?</h2>
+<p class="n-sous">Un petit jeu pour classer les monstres</p>
+<div class="quiz" id="jeu9"></div>
+
+<h2 class="n-tit">IV. Ma méthode de lecture : les 5 questions</h2>
+<p class="n-sous">Pour comprendre un texte, je pose les bonnes questions</p>
+<div class="cinq">
+<div><b>Qui ?</b><span>Qui parle ? De qui parle-t-on ? Je cherche les noms propres et les métiers.</span></div>
+<div><b>Quand ?</b><span>À quel moment, à quelle époque ?</span></div>
+<div><b>Où ?</b><span>Dans quel lieu ? Si ce n’est pas écrit, je cherche des indices.</span></div>
+<div><b>Quoi ?</b><span>Que se passe-t-il ? Que font les personnages ?</span></div>
+<div><b>Pourquoi ?</b><span>Pour quelle raison ? Dans quel but ?</span></div>
+</div>
+<p class="curio" style="margin-top:14px"><b>Le bon réflexe :</b> je réponds aux cinq questions, puis je résume le texte en une ou deux phrases. Si une réponse n’est pas dans le texte, j’écris « le texte ne le dit pas ».</p>
+
+<div class="memo"><p class="sur" style="color:var(--prune);text-align:center">L’essentiel de la vitrine</p><dl>
+<dt>Par son apparence</dt><dd>Polyphème, les Sirènes, Quasimodo : la taille, le corps, le visage sortent de la norme.</dd>
+<dt>Par ses pouvoirs</dt><dd>Les Sirènes, Dracula : des capacités hors du commun.</dd>
+<dt>Par ses actes</dt><dd>La Barbe bleue : un homme peut devenir un monstre par ce qu’il fait.</dd>
+<dt>Mais attention</dt><dd>L’apparence ne suffit pas à juger un être. Quasimodo et la créature sont rejetés pour leur corps, alors que ce sont les autres qui se conduisent avec cruauté. Le vrai monstre est souvent celui qui fait le mal.</dd></dl></div>
+<div class="btns" style="justify-content:center"><a class="btn" href="#bibliotheque">Lire Percy Jackson et le Voleur de foudre</a></div>
+<p style="text-align:center;margin-top:32px"><a href="#salle-6e-litterature" style="color:var(--prune)">Retour à la Salle des 6e</a></p>
+</div></div>
+</section>
 </main>
+
 
 
 
@@ -566,8 +640,9 @@ const loupe=`<p>Tape un mot, puis choisis un dictionnaire : il s\u2019ouvre dans
 const carteVerbes=`<p>Certains verbes savent très bien se cacher. Avec trois astuces de chasseur, tu vas apprendre à les débusquer, pas à pas.</p><h3>Le chasseur de verbes</h3><a class="btn-n" href="#chasseur-verbes">Commencer la chasse</a><h3 style="margin-top:22px">Les ceintures de conjugaison</h3><p>Huit ceintures, de la blanche à la noire. Valide une ceinture pour débloquer la suivante.</p><a class="btn-n" href="#ceintures">Passer mes ceintures</a>`;
 const carteCeint=`<p>Les ceintures de conjugaison t’attendent dans le Passage secret : de la blanche à la noire, une ceinture après l’autre.</p><a class="btn-n" href="#ceintures">Passer mes ceintures</a>`;
 const carteImp=`<p>Comment se forme l’imparfait, et à quoi sert-il dans un récit ?</p><a class="btn-n" href="#imparfait-6e">Lire la leçon</a> <a class="btn-n" href="#epreuve-imparfait">S’entraîner</a>`;
+const carteMonstres=`<p>Le cyclope, les Sirènes, la Barbe bleue, Dracula, Quasimodo… Qu’est-ce qui fait d’un être un monstre ?</p><h3>Rencontrer des monstres</h3><a class="btn-n" href="#monstres-6e">Ouvrir la vitrine</a>`;
 const pages={
-'salle-6e':['La salle des 6e','Choisis ton chemin : la littérature, la grammaire ou la conjugaison.',{comp:[{id:'litterature',t:'Littérature',n:'Les vitrines de l’année',d:'Une vitrine par période : lectures, leçons et curiosités.',ico:'i-livre',items:[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},'Vitrine II · Rencontrer des monstres','Vitrine III','Vitrine IV','Vitrine V']},{id:'grammaire',t:'Grammaire',n:'L’Atelier des mots',d:'Des leçons et des épreuves pour démonter les phrases.',ico:'i-fiole',items:[{t:'Les épreuves de grammaire',h:carteJeu+carteGN}]},{id:'conjugaison',t:'Conjugaison',n:'L’Atelier des verbes',d:'Comprendre comment se construit chaque temps, puis s’entraîner.',ico:'i-plume',items:[{t:'L’imparfait',h:carteImp},{t:'S’entraîner partout',h:carteCeint}]}]}],
+'salle-6e':['La salle des 6e','Choisis ton chemin : la littérature, la grammaire ou la conjugaison.',{comp:[{id:'litterature',t:'Littérature',n:'Les vitrines de l’année',d:'Une vitrine par période : lectures, leçons et curiosités.',ico:'i-livre',items:[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},{t:'Vitrine II · Rencontrer des monstres',h:carteMonstres},'Vitrine III','Vitrine IV','Vitrine V']},{id:'grammaire',t:'Grammaire',n:'L’Atelier des mots',d:'Des leçons et des épreuves pour démonter les phrases.',ico:'i-fiole',items:[{t:'Les épreuves de grammaire',h:carteJeu+carteGN}]},{id:'conjugaison',t:'Conjugaison',n:'L’Atelier des verbes',d:'Comprendre comment se construit chaque temps, puis s’entraîner.',ico:'i-plume',items:[{t:'L’imparfait',h:carteImp},{t:'S’entraîner partout',h:carteCeint}]}]}],
 'salle-5e':['La salle des 5e','Choisis ton chemin : la littérature, la grammaire ou la conjugaison.',{comp:[{id:'litterature',t:'Littérature',n:'Les vitrines de l’année',d:'Une vitrine par période : lectures, leçons et curiosités.',ico:'i-livre',items:[{t:'Vitrine I · Imaginer, sentir, raisonner',h:carteNuits},'Vitrine II · Chevaliers, enchantements et quête du Graal','Vitrine III','Vitrine IV']},{id:'grammaire',t:'Grammaire',n:'L’Atelier des mots',d:'Des leçons et des épreuves pour démonter les phrases.',ico:'i-fiole',items:[{t:'Les épreuves de grammaire',h:carte5e.replace('5e · ','').replace(' style="margin-top:18px"','')}]},{id:'conjugaison',t:'Conjugaison',n:'L’Atelier des verbes',d:'Comprendre comment se construit chaque temps, puis s’entraîner.',ico:'i-plume',items:[{t:'S’entraîner partout',h:carteCeint}]}]}],
 'herbier':['Les planches du collecteur','Chaque mot y est épinglé comme un spécimen rare, avec son origine latine ou grecque.',[{t:'La loupe de l’étymologiste',h:loupe},'Collecteur des 6e','Collecteur des 5e']],
 'bibliotheque':['Les rayonnages','Les livres arriveront un à un.',[{t:'Coups de cœur',h:livrePercy+livreOvide+livreFantomes.replace('class="fiche"','class="fiche" style="margin-top:26px"')+livreKensuke},'Défis lecture',{t:'Pour les curieux',h:livreEnchanteur}],'crane.jpg','La lectrice et son secret'],
@@ -578,7 +653,7 @@ const tir=l=>l.map(t=>typeof t==='string'?`<div class="tiroir vide-t"><span clas
 const comps=(id,L)=>`<div class="portes" data-portes>${L.map(c=>`<a class="porte" href="#${id}-${c.id}"><svg aria-hidden="true"><use href="#${c.ico}"/></svg><span class="sc">${c.t}</span><h3>${c.n}</h3><p>${c.d}</p></a>`).join('')}</div>`+L.map(c=>`<div class="comp" data-comp="${c.id}" hidden><nav class="onglets" aria-label="Parties de la salle">${L.map(o=>`<a href="#${id}-${o.id}" ${o.id===c.id?'aria-current="page"':''}>${o.t}</a>`).join('')}<a href="#${id}" class="o-hall">↩ Entrée de la salle</a></nav><h2 style="font-size:clamp(30px,4vw,40px);margin-top:18px">${c.n}</h2><p style="font-style:italic;color:#5A5348;margin:8px 0 0">${c.d}</p><div class="tiroirs">${tir(c.items)}</div></div>`).join('');
 document.getElementById('salles-vues').innerHTML=salles.map(s=>{const p=pages[s[0]];return `<section class="vue" id="v-${s[0]}"><div class="wrap tete"><svg aria-hidden="true"><use href="#${s[1]}"/></svg><div><p class="sur">${s[2]} du cabinet</p><h1>${s[3]}</h1><p class="chapo">${s[4]}</p></div>${p[3]?`<figure class="planche"><img src="${p[3]}" alt="Dessin à l\u2019encre de la gardienne : ${p[4]}"><figcaption>${p[4]}</figcaption></figure>`:''}</div><div class="parch band"><div class="wrap"><h2 style="font-size:clamp(30px,4vw,40px)">${p[0]}</h2><p style="font-style:italic;color:#5A5348;margin:8px 0 0">${p[1]}</p>${p[2].comp?comps(s[0],p[2].comp):`<div class="tiroirs">${tir(p[2])}</div>`}</div></div></section>`}).join('');
 
-const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits','epreuve-nuits','epreuve-phrase-5e','moyen-age','chasseur-verbes','ceintures','imparfait-6e','epreuve-imparfait'];
+const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits','epreuve-nuits','epreuve-phrase-5e','moyen-age','chasseur-verbes','ceintures','imparfait-6e','epreuve-imparfait','monstres-6e'];
 const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 function route(){
@@ -1435,6 +1510,26 @@ jeu.addEventListener('click',ev=>{
  (document.getElementById('impIn')||jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),.btn'))?.focus({preventScroll:true});
 });
 addEventListener('hashchange',()=>{if(location.hash==='#epreuve-imparfait'){neuf();vue()}});
+vue();
+}
+</script>
+<script>
+{
+const C=['l’apparence','les pouvoirs','les actes'];
+const I=[['Polyphème est aussi haut qu’une montagne et n’a qu’un œil.',0],['Polyphème dévore les compagnons d’Ulysse.',2],['Le chant des Sirènes ensorcelle les marins.',1],['Les Sirènes ont un corps d’oiseau et une tête de femme.',0],['La Barbe bleue a tué ses épouses.',2],['Dracula a des dents pointues et des poils au creux des mains.',0],['La créature de Frankenstein est gigantesque et difforme.',0],['Quasimodo a un visage difforme.',0],['Les Sirènes prétendent connaître le passé, le présent et l’avenir.',1],['Méduse change en pierre ceux qui la regardent.',1],['La foule se moque de Quasimodo qui souffre.',2],['Le Cyclope enferme ses hôtes dans sa grotte.',2]];
+const mel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const jeu=document.getElementById('jeu9');let S;
+const neuf=()=>{S={i:-1,Q:mel(I).slice(0,8),sc:0,r:null,a:null}};neuf();
+function vue(){let h='';
+ if(S.i<0)h=`<p class="cons">Pour chaque phrase, décide ce qui rend ce personnage monstrueux : son apparence, ses pouvoirs ou ses actes.</p><div class="btns"><button class="btn" data-act="go">Commencer</button></div>`;
+ else if(S.i<S.Q.length){const [t,b]=S.Q[S.i];h=`<div class="barre" aria-hidden="true"><i style="width:${S.i/S.Q.length*100}%"></i></div><p class="sur" style="color:var(--prune)">Monstre ${S.i+1} sur ${S.Q.length}</p><p class="conj-q">${t}</p><p class="cons">Ce qui le rend monstrueux ici, c’est…</p><div class="choix ligne">${C.map((c,k)=>`<button data-act="q" data-k="${k}" class="${S.r===null?'':k===b?'bon':k===S.a?'faux':''}" ${S.r===null?'':'disabled'}>${c}</button>`).join('')}</div>`;
+  if(S.r!==null)h+=`<div class="expl" role="status"><b>${S.r?'Bien vu !':'Pas tout à fait.'}</b> Ici, ce sont ${C[b]}.</div><div class="btns"><button class="btn" data-act="suiv">${S.i===S.Q.length-1?'Voir mon résultat':'Monstre suivant'}</button></div>`;}
+ else h=`<div class="res"><p class="score">${S.sc} / ${S.Q.length}</p><h2>${S.sc===S.Q.length?'Tu es un vrai tératologue !':'Bien joué ! Recommence pour découvrir d’autres monstres.'}</h2><p class="cons">Et toi, qu’en penses-tu : le vrai monstre, est-ce celui qui fait peur ou celui qui fait le mal ?</p><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Rejouer</button></div></div>`;
+ jeu.innerHTML=h}
+jeu.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+ if(a==='go')S.i=0;else if(a==='rec'){neuf();S.i=0}else if(a==='suiv'){S.i++;S.r=null;S.a=null}
+ else if(a==='q'){S.a=+b.dataset.k;S.r=S.a===S.Q[S.i][1];if(S.r)S.sc++}
+ vue();jeu.querySelector('[data-act="suiv"],.choix button:not(:disabled),.btn')?.focus({preventScroll:true})});
 vue();
 }
 </script>
