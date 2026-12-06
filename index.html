@@ -164,6 +164,15 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .diplome{text-align:center;border:2px solid var(--or);outline:1px solid var(--or);outline-offset:8px;padding:30px clamp(16px,4vw,40px);background:var(--parch2);margin:10px}.diplome h2{font-size:clamp(28px,4vw,40px);margin:8px 0 14px}.diplome p{font-size:18px}
 .dip-nom{font-family:'IM Fell English',serif;font-size:clamp(30px,5vw,44px);color:var(--prune);margin:6px 0 10px;border-bottom:1px solid var(--or);display:inline-block;padding:0 20px;min-width:60%}.dip-sign{font:italic 20px 'IM Fell English',serif;color:var(--prune);margin-top:18px}
 @media print{body.imp-dip *{visibility:hidden}body.imp-dip #diplome,body.imp-dip #diplome *{visibility:visible}body.imp-dip #diplome{position:absolute;left:0;top:0;width:100%;margin:0}body.imp-dip header{display:none}}
+.ceint{display:grid;gap:10px;margin:18px 0}.ceint button{display:flex;gap:14px;align-items:center;text-align:left;font:17px Lora,Georgia,serif;padding:10px 14px;min-height:60px;background:var(--parch2);border:1px solid #CFC2A6;color:var(--encre);cursor:pointer}
+.ceint button:hover:not(:disabled){border-color:var(--prune)}.ceint button:disabled{opacity:.55;cursor:default}.ceint small{display:block;font-size:14px;color:#5A5348;font-style:italic}.ceint .etat{margin-left:auto;font-size:14px;color:var(--abs);white-space:nowrap}
+.belt{width:62px;height:30px;flex:none}
+.conj-q{font-size:clamp(22px,3vw,27px);margin:16px 0 8px;line-height:1.5}.conj-q .inf{color:var(--prune);font-style:italic}
+.rep{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.rep .pro{font-size:22px}.rep input{flex:1 1 200px;font:22px Lora,Georgia,serif;padding:10px 14px;min-height:52px;border:1px solid #CFC2A6;background:var(--parch2);color:var(--encre);caret-color:var(--prune)}
+.rep input:focus-visible{outline:3px solid var(--or2);outline-offset:2px}.rep input.okc{background:#DDE6D6;border-color:var(--abs)}.rep input.koc{background:#F0D9D6;border-color:var(--carmin)}
+.accents{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.accents button{font:20px Lora,Georgia,serif;min-width:44px;min-height:44px;background:#EFE3CB;border:1px solid #CFC2A6;color:var(--encre);cursor:pointer}
+.cret{padding:12px 6px 4px;font-size:17px;line-height:1.75;color:var(--encre)}.cret b{color:var(--carmin)}
+.tabl{border-collapse:collapse;margin:8px 0;font-size:16px}.tabl td{padding:3px 12px 3px 0}.tabl b{color:var(--carmin)}
 .quiz{max-width:760px;margin:0 auto}
 .barre{height:6px;background:#D8CBAE;margin:10px 0 24px}.barre i{display:block;height:100%;background:var(--abs);transition:width .3s}
 .q h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:20px}
@@ -460,6 +469,11 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <div class="wrap tete"><svg aria-hidden="true"><use href="#i-cle"/></svg><div><p class="sur">Passage secret · S’entraîner</p><h1>Le chasseur de verbes</h1><p class="chapo">Cinq niveaux pour ne plus jamais laisser un verbe s’échapper</p></div></div>
 <div class="parch band"><div class="wrap"><div class="quiz ps" id="jeu6"></div><p style="text-align:center;margin-top:32px"><a href="#passage-secret" style="color:var(--prune)">Retour au Passage secret</a></p></div></div>
 </section>
+<!-- PASSAGE SECRET : LES CEINTURES DE CONJUGAISON -->
+<section class="vue" id="v-ceintures">
+<div class="wrap tete"><svg aria-hidden="true"><use href="#i-cle"/></svg><div><p class="sur">Passage secret · S’entraîner</p><h1>Les ceintures de conjugaison</h1><p class="chapo">De la ceinture blanche à la ceinture noire, une ceinture après l’autre</p></div></div>
+<div class="parch band"><div class="wrap"><div class="quiz ps" id="jeu7"></div><p style="text-align:center;margin-top:32px"><a href="#passage-secret" style="color:var(--prune)">Retour au Passage secret</a></p></div></div>
+</section>
 </main>
 
 
@@ -490,7 +504,7 @@ const livreOvide=`<div class="fiche" style="margin-top:26px"><img class="couvimg
 const carteNuits=`<p>Chaque nuit, Shéhérazade raconte une histoire pour sauver sa vie. Entre dans le récit-cadre, puis suis Aladdin, Ali Baba et Sindbad le marin.</p><h3>Les Mille et Une Nuits</h3><a class="btn-n" href="#mille-et-une-nuits">Ouvrir la vitrine</a> <a class="btn-n" href="#epreuve-nuits">Passer l’épreuve</a>`;
 const carte5e=`<h3 style="margin-top:18px">5e · L’épreuve du chevalier : de la phrase complexe à la subordination</h3><a class="btn-n" href="#epreuve-phrase-5e">Entrer</a>`;
 const loupe=`<p>Tape un mot, puis choisis un dictionnaire : il s\u2019ouvre dans un nouvel onglet, directement sur ce mot.</p><form class="loupe" id="loupe"><label for="etymo">Le mot à examiner</label><input id="etymo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex. arachnide"></form><div class="loupe-dicos"><a class="btn-n" data-d="robert" target="_blank" rel="noopener" href="https://dictionnaire.lerobert.com/">Le Robert<small>définition et origine</small></a><a class="btn-n" data-d="wiki" target="_blank" rel="noopener" href="https://fr.wiktionary.org/">Wiktionnaire<small>étymologie détaillée</small></a><a class="btn-n" data-d="cnrtl" target="_blank" rel="noopener" href="https://www.cnrtl.fr/etymologie/">CNRTL<small>pour les plus curieux</small></a></div><p class="prepa">Dans l\u2019article, cherche la partie « Étymologie » ou « Origine ».</p>`;
-const carteVerbes=`<p>Certains verbes savent très bien se cacher. Avec trois astuces de chasseur, tu vas apprendre à les débusquer, pas à pas.</p><h3>Le chasseur de verbes</h3><a class="btn-n" href="#chasseur-verbes">Commencer la chasse</a>`;
+const carteVerbes=`<p>Certains verbes savent très bien se cacher. Avec trois astuces de chasseur, tu vas apprendre à les débusquer, pas à pas.</p><h3>Le chasseur de verbes</h3><a class="btn-n" href="#chasseur-verbes">Commencer la chasse</a><h3 style="margin-top:22px">Les ceintures de conjugaison</h3><p>Huit ceintures, de la blanche à la noire. Valide une ceinture pour débloquer la suivante.</p><a class="btn-n" href="#ceintures">Passer mes ceintures</a>`;
 const pages={
 'salle-6e':['Les vitrines de la 6e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Partir à l’aventure',h:carteAventure},{t:'Vitrine II · Rencontrer des monstres',h:'<p class="prepa">La gardienne prépare cette vitrine.</p>'},'Vitrine III','Vitrine IV','Vitrine V',{t:'Atelier des mots · 6e',h:carteJeu+carteGN}]],
 'salle-5e':['Les vitrines de la 5e','Une vitrine par période, ouverte au fil de l’année.',[{t:'Vitrine I · Imaginer, sentir, raisonner',h:carteNuits},'Vitrine II','Vitrine III','Vitrine IV',{t:'Atelier des mots · 5e',h:carte5e.replace('5e · ','').replace(' style="margin-top:18px"','')}]],
@@ -501,7 +515,7 @@ const pages={
 'salon':['Le salon','Pour les parents et les collègues.',['L’esprit du cabinet','Ressources','Nouvelles du cabinet'],'tasse.jpg','Une tasse de thé pour les visiteurs']};
 document.getElementById('salles-vues').innerHTML=salles.map(s=>{const p=pages[s[0]];return `<section class="vue" id="v-${s[0]}"><div class="wrap tete"><svg aria-hidden="true"><use href="#${s[1]}"/></svg><div><p class="sur">${s[2]} du cabinet</p><h1>${s[3]}</h1><p class="chapo">${s[4]}</p></div>${p[3]?`<figure class="planche"><img src="${p[3]}" alt="Dessin à l\u2019encre de la gardienne : ${p[4]}"><figcaption>${p[4]}</figcaption></figure>`:''}</div><div class="parch band"><div class="wrap"><h2 style="font-size:clamp(30px,4vw,40px)">${p[0]}</h2><p style="font-style:italic;color:#5A5348;margin:8px 0 0">${p[1]}</p><div class="tiroirs">${p[2].map(t=>typeof t==='string'?`<div class="tiroir vide-t"><span class="sc" style="color:var(--prune)">${t}</span><p class="prepa">Vitrine encore vide. La gardienne la remplira bientôt.</p></div>`:`<div class="tiroir plein"><span class="sc" style="color:var(--prune)">${t.t}</span>${t.h}</div>`).join('')}</div></div></div></section>`}).join('');
 
-const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits','epreuve-nuits','epreuve-phrase-5e','moyen-age','chasseur-verbes'];
+const vues=['vestibule',...salles.map(x=>x[0]),'epreuve-juxtaposition','epreuve-groupe-nominal','profil-aventurier','mille-et-une-nuits','epreuve-nuits','epreuve-phrase-5e','moyen-age','chasseur-verbes','ceintures'];
 const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 function route(){
@@ -1191,6 +1205,97 @@ jeu.addEventListener('click',ev=>{
 jeu.addEventListener('input',e=>{if(e.target.id==='nomDip'){S.nom=e.target.value.trim();const d=jeu.querySelector('.dip-nom');if(d)d.textContent=S.nom||'……………………'}});
 jeu.addEventListener('submit',e=>e.preventDefault());
 addEventListener('hashchange',()=>{if(location.hash==='#chasseur-verbes'){S.niv=-1;S.dip=false;vue()}});
+vue();
+}
+</script>
+<script>
+{
+const R=(st,e)=>e.map(x=>st+x);
+const E1=['e','es','e','ons','ez','ent'],E2=['is','is','it','issons','issez','issent'],IMP=['ais','ais','ait','ions','iez','aient'],FUT=['ai','as','a','ons','ez','ont'];
+const PRES={être:['suis','es','est','sommes','êtes','sont'],avoir:['ai','as','a','avons','avez','ont'],aller:['vais','vas','va','allons','allez','vont'],
+faire:['fais','fais','fait','faisons','faites','font'],dire:['dis','dis','dit','disons','dites','disent'],venir:['viens','viens','vient','venons','venez','viennent'],
+prendre:['prends','prends','prend','prenons','prenez','prennent'],pouvoir:['peux','peux','peut','pouvons','pouvez','peuvent'],vouloir:['veux','veux','veut','voulons','voulez','veulent'],
+voir:['vois','vois','voit','voyons','voyez','voient'],partir:['pars','pars','part','partons','partez','partent']};
+['chanter','jouer','parler','marcher','danser','regarder','aimer','écouter'].forEach(v=>PRES[v]=R(v.slice(0,-2),E1));
+['finir','choisir','grandir','réussir','obéir','rougir'].forEach(v=>PRES[v]=R(v.slice(0,-2),E2));
+const IST={être:'ét',avoir:'av',chanter:'chant',finir:'finiss',faire:'fais',aller:'all',prendre:'pren',dire:'dis',venir:'ven',jouer:'jou'};
+const FST={être:'ser',avoir:'aur',chanter:'chanter',finir:'finir',aller:'ir',faire:'fer',venir:'viendr',pouvoir:'pourr',voir:'verr',prendre:'prendr',jouer:'jouer'};
+const PS={être:['fut','furent'],avoir:['eut','eurent'],chanter:['chanta','chantèrent'],finir:['finit','finirent'],faire:['fit','firent'],prendre:['prit','prirent'],venir:['vint','vinrent'],voir:['vit','virent'],aller:['alla','allèrent'],dire:['dit','dirent'],pouvoir:['put','purent'],parler:['parla','parlèrent']};
+const PP={chanter:['avoir','chanté'],finir:['avoir','fini'],faire:['avoir','fait'],prendre:['avoir','pris'],voir:['avoir','vu'],dire:['avoir','dit'],avoir:['avoir','eu'],être:['avoir','été'],aller:['être','allé'],venir:['être','venu'],partir:['être','parti'],arriver:['être','arrivé']};
+const SUJ=[[['je','m?']],[['tu','m?']],[['il','m'],['elle','f'],['le chevalier','m'],['Shéhérazade','f'],['le dragon','m']],[['nous','m?']],[['vous','m?']],[['ils','m'],['elles','f'],['les chevaliers','m'],['les sirènes','f'],['les marins','m']]];
+const C=[
+{n:'Blanche',c:'#F7F3EA',d:'Présent : être et avoir',t:'pres',v:['être','avoir'],r:'<table class="tabl"><tr><td>je <b>suis</b></td><td>j’<b>ai</b></td></tr><tr><td>tu <b>es</b></td><td>tu <b>as</b></td></tr><tr><td>il <b>est</b></td><td>il <b>a</b></td></tr><tr><td>nous <b>sommes</b></td><td>nous <b>avons</b></td></tr><tr><td>vous <b>êtes</b></td><td>vous <b>avez</b></td></tr><tr><td>ils <b>sont</b></td><td>ils <b>ont</b></td></tr></table>'},
+{n:'Jaune',c:'#E8C547',d:'Présent : verbes en -er (1er groupe)',t:'pres',v:['chanter','jouer','parler','marcher','danser','regarder','aimer','écouter'],r:'Terminaisons : je chant<b>e</b>, tu chant<b>es</b>, il chant<b>e</b>, nous chant<b>ons</b>, vous chant<b>ez</b>, ils chant<b>ent</b>.'},
+{n:'Orange',c:'#D9853B',d:'Présent : verbes en -ir (2e groupe) et aller',t:'pres',v:['finir','choisir','grandir','réussir','obéir','rougir','aller'],r:'2e groupe : je fin<b>is</b>, tu fin<b>is</b>, il fin<b>it</b>, nous fin<b>issons</b>, vous fin<b>issez</b>, ils fin<b>issent</b>.<br>Aller : je vais, tu vas, il va, nous allons, vous allez, ils vont.'},
+{n:'Verte',c:'#5F7A61',d:'Présent : verbes du 3e groupe',t:'pres',v:['faire','dire','venir','prendre','pouvoir','vouloir','voir','partir'],r:'Le plus souvent : -s, -s, -t (ou -d), -ons, -ez, -ent. Attention : vous <b>faites</b>, vous <b>dites</b> ; je <b>peux</b>, je <b>veux</b>.'},
+{n:'Bleue',c:'#3E5C7A',d:'Imparfait',t:'imp',v:['être','avoir','chanter','finir','faire','aller','prendre','dire','venir'],r:'Terminaisons pour tous les verbes : -<b>ais</b>, -<b>ais</b>, -<b>ait</b>, -<b>ions</b>, -<b>iez</b>, -<b>aient</b>. On part du radical de « nous » au présent : nous finiss-ons → je finiss<b>ais</b>. Exception : être → j’<b>étais</b>.'},
+{n:'Violette',c:'#6B4A8A',d:'Futur simple',t:'fut',v:['être','avoir','chanter','finir','aller','faire','venir','pouvoir','voir','prendre'],r:'Terminaisons : -<b>ai</b>, -<b>as</b>, -<b>a</b>, -<b>ons</b>, -<b>ez</b>, -<b>ont</b>, ajoutées à l’infinitif (je chanter<b>ai</b>). Radicaux à connaître : je <b>ser</b>ai, j’<b>aur</b>ai, j’<b>ir</b>ai, je <b>fer</b>ai, je <b>viendr</b>ai, je <b>pourr</b>ai, je <b>verr</b>ai.'},
+{n:'Marron',c:'#7A4E2D',d:'Passé composé',t:'pc',v:['chanter','finir','faire','prendre','voir','dire','avoir','être','aller','venir','partir','arriver'],r:'Auxiliaire <b>avoir</b> ou <b>être</b> au présent + participe passé : j’<b>ai chanté</b>, il <b>a pris</b>. Avec être, le participe s’accorde avec le sujet : elle <b>est allée</b>, ils <b>sont partis</b>.'},
+{n:'Noire',c:'#1E1A2B',d:'Passé simple (3e personnes)',t:'ps',v:['être','avoir','chanter','finir','faire','prendre','venir','voir','aller','dire','pouvoir','parler'],r:'Verbes en -er : il chant<b>a</b>, ils chant<b>èrent</b>. Les autres : il fin<b>it</b>, ils fin<b>irent</b> ; il <b>prit</b>, il <b>vint</b>, il <b>vit</b>, il <b>fut</b>, il <b>eut</b>, il <b>fit</b>.'}];
+const TN={pres:'présent',imp:'imparfait',fut:'futur simple',pc:'passé composé',ps:'passé simple'};
+const NQ=10,SEUIL=9,CLE='herbier-ceintures';
+const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE)||'{}')}catch(e){return {}}};
+const ecrire=o=>{try{localStorage.setItem(CLE,JSON.stringify(o))}catch(e){}};
+const alea=a=>a[Math.floor(Math.random()*a.length)];
+const voy=w=>/^[aeiouyhéèêâî]/i.test(w);
+function forme(t,v,p,g){
+ if(t==='pres')return [PRES[v][p]];
+ if(t==='imp')return [IST[v]+IMP[p]];
+ if(t==='fut')return [FST[v]+FUT[p]];
+ if(t==='ps')return [PS[v][p===5?1:0]];
+ const [aux,pp]=PP[v],a=aux==='avoir'?PRES.avoir[p]:PRES.être[p];
+ if(aux==='avoir')return [a+' '+pp];
+ const pl=p>=3,acc=s=>a+' '+pp+s;
+ if(g==='m?')return pl?(p===4?[acc('s'),acc('es'),acc(''),acc('e')]:[acc('s'),acc('es')]):[acc(''),acc('e')];
+ return [acc((g==='f'?'e':'')+(pl?'s':''))];
+}
+function question(k){
+ const B=C[k],v=alea(B.v);let p=B.t==='ps'?alea([2,5]):Math.floor(Math.random()*6);
+ const [suj,g]=alea(SUJ[p]),rep=forme(B.t,v,p,g);
+ let s=suj;if(suj==='je'&&voy(rep[0]))s='j’';
+ if(/^(le|les) |^Shéhérazade/.test(suj))s=suj[0].toUpperCase()+suj.slice(1);else s=s[0].toUpperCase()+s.slice(1);
+ return {v,s,rep,t:B.t};
+}
+const norm=x=>x.toLowerCase().replace(/[’']/g,'’').replace(/\s+/g,' ').trim();
+const ceinture=(c,w)=>`<svg class="belt" viewBox="0 0 62 30" aria-hidden="true" style="width:${w||62}px;height:${(w||62)*30/62}px"><path d="M2 10h58v10H2z" fill="${c}" stroke="#3E1C32" stroke-width="1"/><path d="M24 6h14v18H24z" fill="${c}" stroke="#3E1C32" stroke-width="1"/><path d="M27 23l-6 6M35 23l6 6" stroke="${c}" stroke-width="5"/><path d="M27 23l-6 6M35 23l6 6" stroke="#3E1C32" stroke-width=".8" fill="none"/></svg>`;
+const jeu=document.getElementById('jeu7');
+let S={k:-1,ok:lire()};
+function vue(){
+ let h='';
+ if(S.k<0){
+  const nb=Object.keys(S.ok).length;
+  h=`<h2>Choisis ta ceinture</h2><p class="cons">Chaque ceinture compte ${NQ} verbes à conjuguer. Avec au moins ${SEUIL} bonnes réponses, tu la gagnes et la ceinture suivante se débloque.</p><div class="ceint">${C.map((b,k)=>{const dis=k>0&&!S.ok[k-1]&&!S.ok[k];return `<button data-act="ce" data-k="${k}" ${dis?'disabled':''}>${ceinture(b.c)}<span>Ceinture ${b.n.toLowerCase()}<small>${b.d}</small></span><span class="etat">${S.ok[k]?'✓ gagnée':dis?'🔒':''}</span></button>`}).join('')}</div>${nb===8?`<div class="expl"><b>Ceinture noire !</b> Tu es Maître de la conjugaison. Bravo !</div>`:''}`;
+ }else if(S.i<NQ){
+  const B=C[S.k],q=S.qs[S.i],rep=S.r;
+  h=`<div class="barre" aria-hidden="true"><i style="width:${S.i/NQ*100}%"></i></div><p class="sur" style="color:var(--prune)">${ceinture(B.c,40)} Ceinture ${B.n.toLowerCase()} · verbe ${S.i+1} sur ${NQ}</p><details class="retiens"${S.i===0?' open':''}><summary>Je retiens</summary><div class="cret">${B.r}</div></details>`
+  +`<p class="conj-q">Conjugue <span class="inf">${q.v}</span> au <b>${TN[q.t]}</b>.</p><form class="rep" id="fconj"><label class="pro" for="conjIn">${q.s}</label><input id="conjIn" autocomplete="off" autocapitalize="off" spellcheck="false" ${rep!==null?'disabled':''} class="${rep===null?'':rep?'okc':'koc'}" value="${S.val||''}"></form>`
+  +(rep===null?`<div class="accents" aria-label="Lettres accentuées">${['é','è','ê','à','â','î','ï','ô','û','ç'].map(x=>`<button type="button" data-acc="${x}">${x}</button>`).join('')}</div><div class="btns"><button class="btn" data-act="valc">Valider</button></div>`
+   :`<div class="expl" role="status"><b>${rep?'Juste !':'Pas tout à fait.'}</b> ${q.s} ${q.rep[0]}${q.rep.length>1?` (ou : ${q.rep.slice(1).map(x=>q.s+' '+x).join(', ')})`:''}</div><div class="btns"><button class="btn" data-act="suivc">${S.i===NQ-1?'Voir mon résultat':'Verbe suivant'}</button></div>`);
+ }else{
+  const B=C[S.k],g=S.score>=SEUIL;
+  h=`<div class="res"><p class="sur" style="color:var(--prune)">Ceinture ${B.n.toLowerCase()}</p>${g?`<div class="recomp" style="margin:6px auto">${ceinture(B.c,170)}</div>`:''}<p class="score">${S.score} / ${NQ}</p><h2>${g?(S.k===C.length-1?'Ceinture noire ! Tu es Maître de la conjugaison.':`Bravo, tu gagnes la ceinture ${B.n.toLowerCase()} !`):`Il te faut ${SEUIL} bonnes réponses. Relis le « Je retiens » et retente ta chance !`}</h2><div class="btns" style="justify-content:center">${g&&S.k<C.length-1?`<button class="btn" data-act="ce" data-k="${S.k+1}">Ceinture ${C[S.k+1].n.toLowerCase()}</button>`:''}<button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="ce" data-k="${S.k}">Recommencer</button><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="menuc">Toutes les ceintures</button></div></div>`;
+ }
+ jeu.innerHTML=h;
+}
+function valider(){
+ const i=document.getElementById('conjIn');if(!i||S.r!==null)return;
+ const v=norm(i.value);if(!v){i.focus();return}
+ S.val=i.value;const q=S.qs[S.i];
+ S.r=q.rep.some(x=>norm(x)===v);if(S.r)S.score++;
+ vue();jeu.querySelector('[data-act="suivc"]')?.focus({preventScroll:true});
+}
+jeu.addEventListener('submit',e=>{e.preventDefault();valider()});
+jeu.addEventListener('click',ev=>{
+ const ac=ev.target.closest('[data-acc]');
+ if(ac){const i=document.getElementById('conjIn');const a=i.selectionStart??i.value.length,b=i.selectionEnd??i.value.length;i.value=i.value.slice(0,a)+ac.dataset.acc+i.value.slice(b);i.focus();i.setSelectionRange(a+1,a+1);return}
+ const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act;
+ if(a==='ce'){const k=+b.dataset.k;S={...S,k,i:0,score:0,r:null,val:'',qs:Array.from({length:NQ},()=>question(k))};vue();document.getElementById('v-ceintures').scrollIntoView();document.getElementById('conjIn')?.focus({preventScroll:true});return}
+ if(a==='menuc'){S.k=-1;vue();return}
+ if(a==='valc'){valider();return}
+ if(a==='suivc'){S.i++;S.r=null;S.val='';if(S.i>=NQ&&S.score>=SEUIL){S.ok[S.k]=1;ecrire(S.ok)}vue();document.getElementById('conjIn')?.focus({preventScroll:true});jeu.querySelector('.res .btn')?.focus({preventScroll:true});}
+});
+addEventListener('hashchange',()=>{if(location.hash==='#ceintures'){S.k=-1;vue()}});
 vue();
 }
 </script>
