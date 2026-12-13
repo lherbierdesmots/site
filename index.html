@@ -71,17 +71,24 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .vitrine .n{font-family:"IM Fell English SC",serif;font-size:15px;letter-spacing:.12em;color:var(--or)}
 .vitrine h3{font-size:27px;margin:6px 0 8px}
 .vitrine p{margin:0;font-size:16px;color:var(--pale)}
-.etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media(max-width:900px){.etagere{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.etagere>a{flex:0 0 72%;scroll-snap-align:start}}
-.cur{display:flex;flex-direction:column;text-decoration:none;color:var(--parch);background:var(--nuit2);border:1px solid var(--trait);transition:border-color .2s,transform .2s}
-.cur:hover,.cur:focus-visible{border-color:var(--or);transform:translateY(-3px)}
-.cur .vis{aspect-ratio:4/3;overflow:hidden;background:#15121F;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--trait)}
-.cur .vis img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.05)}
-.cur .vis svg{width:72px;height:72px;color:var(--or)}
-.cur .txt{padding:14px 16px 18px}
-.cur .lieu{font-family:"IM Fell English SC",serif;font-size:14px;letter-spacing:.1em;color:var(--or)}
-.cur h3{font-size:21px;margin:4px 0 6px;line-height:1.2}
-.cur .date{font-size:13.5px;font-style:italic;color:var(--gris)}
+.etagere{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.billet{display:flex;flex-direction:column;background:var(--nuit2);border:1px solid var(--trait);transition:border-color .2s}
+.billet:hover{border-color:var(--or)}
+.billet[hidden]{display:none}
+.billet .b-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#15121F;border-bottom:1px solid var(--trait)}
+.billet .b-img img{width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(.85);transition:transform .4s}
+.billet:hover .b-img img{transform:scale(1.04)}
+.billet .b-img span{display:flex;height:100%;align-items:center;justify-content:center}.billet .b-img svg{width:72px;height:72px;color:var(--or)}
+.b-txt{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}
+.b-meta{margin:0;font-size:13.5px;color:var(--gris);font-style:italic}.b-meta span{font-family:"IM Fell English SC",serif;font-style:normal;letter-spacing:.08em;color:var(--or)}
+.billet h3{font-size:22px;margin:6px 0 8px;line-height:1.2}.billet h3 a{color:var(--parch);text-decoration:none}.billet h3 a:hover{color:var(--or2)}
+.b-txt>p:not(.b-meta){margin:0 0 12px;font-size:15.5px;color:var(--pale);line-height:1.55}
+.b-suite{margin-top:auto;color:var(--or2);text-decoration:none;font-weight:600}.b-suite:hover{text-decoration:underline}
+.billet.une{grid-column:1/-1;flex-direction:row}
+.billet.une .b-img{flex:0 0 55%;aspect-ratio:16/10;border-bottom:0;border-right:1px solid var(--trait)}
+.billet.une .b-txt{padding:28px 32px;justify-content:center}.billet.une h3{font-size:30px}.billet.une .b-txt>p:not(.b-meta){font-size:17px}
+.b-plus{grid-column:1/-1;text-align:center;margin:6px 0 0}
+@media(max-width:900px){.etagere{grid-template-columns:1fr}.billet .b-img{aspect-ratio:16/9}.billet.une{flex-direction:column}.billet.une .b-img{flex:none;border-right:0;border-bottom:1px solid var(--trait)}.billet.une .b-txt{padding:18px 20px 22px}.billet.une h3{font-size:25px}}
 .carnet{max-width:640px;margin:34px auto 0;background:var(--parch);color:var(--encre);padding:22px 26px;border:1px solid var(--or2);box-shadow:4px 4px 0 rgba(0,0,0,.25)}
 .carnet .sur{color:var(--prune);margin:0 0 10px;text-align:center}
 .carnet ul{list-style:none;margin:0;padding:0}
@@ -360,7 +367,7 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 
 <div class="wrap band" id="curiosites">
 <h2 class="titre-sec">Les dernières curiosités</h2>
-<p class="sous">Ce qui vient d’entrer dans le cabinet.</p>
+<p class="sous">Le journal du cabinet : ce qui vient d’y entrer.</p>
 <div class="etagere" id="etagere"></div>
 <div class="carnet" id="carnet" hidden><p class="sur">Le carnet de la gardienne · à ne pas oublier</p><ul></ul></div>
 </div>
@@ -737,12 +744,12 @@ const salles=[
 ['salon','i-chandelier','Vitrine n° 7','Salon',"On s'assoit au coin du feu : des conseils pour apprendre, lire et s'organiser."]];
 /* NOUVEAUTÉS : ajouter une ligne en haut de la liste à chaque ajout (les 4 plus récentes s'affichent) */
 const nouveautes=[
-{date:'2026-12-13',lieu:'Passage secret',titre:'Dictées et règles de français en vidéo',lien:'#passage-secret',ico:'i-cle'},
-{date:'2026-12-13',lieu:'Collecteur de mots',titre:'Le coffre à synonymes et l’encyclopédie Vikidia',lien:'#herbier',ico:'i-fiole'},
-{date:'2026-12-06',lieu:'5e · Grammaire',titre:'L’épreuve du chevalier : relative ou conjonctive ?',lien:'#epreuve-phrase-5e',ico:'i-sablier'},
-{date:'2026-12-05',lieu:'6e · Littérature',titre:'Rencontrer des monstres',lien:'#monstres-6e',ico:'i-phalene'},
-{date:'2026-12-04',lieu:'6e · Conjugaison',titre:'L’imparfait : la leçon et l’entraînement',lien:'#imparfait-6e',ico:'i-plume'},
-{date:'2026-12-03',lieu:'5e · Littérature',titre:'Les Mille et Une Nuits',lien:'#mille-et-une-nuits',img:'nuits-sheherazade.jpg'}];
+{date:'2026-12-13',lieu:'Passage secret',titre:'Dictées et règles de français en vidéo',resume:'Deux séries de vidéos Lumni rejoignent le Passage secret : les Drôles de dictées pour s’entraîner à écrire sans faute, et les Règles de français de Maîtresse Adeline pour revoir une règle en quelques minutes.',lien:'#passage-secret',img:'cur-ecriture.jpg',alt:'Un copiste du Moyen Âge écrit à sa table'},
+{date:'2026-12-13',lieu:'Collecteur de mots',titre:'Le coffre à synonymes et l’encyclopédie Vikidia',resume:'Le Collecteur de mots s’agrandit : un coffre à synonymes pour ne plus répéter le même mot, et Vikidia, l’encyclopédie écrite pour les jeunes curieux.',lien:'#herbier',img:'cur-papillon.jpg',alt:'Papillons de nuit dessinés par Ernst Haeckel'},
+{date:'2026-12-06',lieu:'5e · Grammaire',titre:'L’épreuve du chevalier : relative ou conjonctive ?',resume:'Une nouvelle épreuve pour apprendre à distinguer la subordonnée relative de la conjonctive, de l’écuyer jusqu’au chevalier.',lien:'#epreuve-phrase-5e',img:'cur-chevalier.jpg',alt:'Un chevalier à cheval devant un château, gravure de Gustave Doré'},
+{date:'2026-12-05',lieu:'6e · Littérature',titre:'Rencontrer des monstres',resume:'Cyclope, Sirènes, Dracula… La vitrine des monstres ouvre ses portes : les six familles de monstres, une galerie, et la carte d’identité de ta propre créature.',lien:'#monstres-6e',img:'cur-monstres.jpg',alt:'Une baleine monstrueuse sur une carte marine de 1539'},
+{date:'2026-12-04',lieu:'6e · Conjugaison',titre:'L’imparfait : la leçon et l’entraînement',resume:'Comment se forme l’imparfait, et à quoi sert-il dans un récit ? Une leçon sur parchemin, puis quatre épreuves pour s’entraîner.',lien:'#imparfait-6e',img:'cur-recit.jpg',alt:'Des livres ouverts et des personnages de roman, gravure de Gustave Doré'},
+{date:'2026-12-03',lieu:'5e · Littérature',titre:'Les Mille et Une Nuits',resume:'Chaque nuit, Shéhérazade raconte une histoire pour sauver sa vie. Entre dans le récit-cadre, puis suis Aladdin, Ali Baba et Sindbad le marin.',lien:'#mille-et-une-nuits',img:'nuits-sheherazade.jpg',alt:'Shéhérazade'}];
 /* CARNET : rappels de lectures et de dates ; chaque rappel disparaît tout seul le lendemain de sa date */
 const rappels=[
 {classe:'6e',texte:'Lire <i>Percy Jackson et le Voleur de foudre</i>',date:'2027-01-11',lien:'#bibliotheque'},
@@ -750,7 +757,10 @@ const rappels=[
 {
 const mois=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const jour=d=>{const [a,m,j]=d.split('-').map(Number);return j+(j===1?'er':'')+' '+mois[m-1]};
-document.getElementById('etagere').innerHTML=nouveautes.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(n=>`<a class="cur" href="${n.lien}"><div class="vis">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:`<svg aria-hidden="true"><use href="#${n.ico}"/></svg>`}</div><div class="txt"><div class="lieu">${n.lieu}</div><h3>${n.titre}</h3><div class="date">Ajouté le ${jour(n.date)}</div></div></a>`).join('');
+const tri=nouveautes.slice().sort((a,b)=>b.date.localeCompare(a.date));
+const art=(n,k)=>`<article class="billet${k===0?' une':''}${k>3?' ancien':''}"${k>3?' hidden':''}><a class="b-img" href="${n.lien}" tabindex="-1" aria-hidden="true">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:`<span><svg><use href="#${n.ico}"/></svg></span>`}</a><div class="b-txt"><p class="b-meta"><span>${n.lieu}</span> · <time datetime="${n.date}">${jour(n.date)}</time></p><h3><a href="${n.lien}">${n.titre}</a></h3><p>${n.resume||''}</p><a class="b-suite" href="${n.lien}">Découvrir <span aria-hidden="true">→</span></a></div></article>`;
+document.getElementById('etagere').innerHTML=tri.map(art).join('')+(tri.length>4?`<p class="b-plus"><button class="btn vide" type="button" id="bPlus">Voir les curiosités plus anciennes</button></p>`:'');
+document.getElementById('bPlus')?.addEventListener('click',e=>{document.querySelectorAll('.billet.ancien').forEach(x=>x.hidden=false);e.target.parentNode.remove()});
 const auj=new Date().toISOString().slice(0,10),R=rappels.filter(r=>r.date>=auj).sort((a,b)=>a.date.localeCompare(b.date));
 if(R.length){const c=document.getElementById('carnet');c.hidden=false;c.querySelector('ul').innerHTML=R.map(r=>`<li><span class="cl">${r.classe}</span><span>${r.texte}, <b>${r.quand||'pour le '+jour(r.date)}</b>${r.lien?` · <a href="${r.lien}">voir le livre</a>`:''}</span></li>`).join('')}
 }
