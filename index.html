@@ -756,7 +756,10 @@ if(R.length){const c=document.getElementById('carnet');c.hidden=false;c.querySel
 }
 /* GRAVURES DES PORTES : ajouter ici l'image de chaque salle quand elle arrive */
 const gravures={'salle-6e':['porte-6e.jpg','Détail de la Carta marina d’Olaus Magnus (1539) : une baleine monstrueuse et une orque près de l’île de Thulé','50% 55%'],
-'salle-5e':['porte-5e.jpg','Gravure de Gustave Doré pour les Idylles du roi de Tennyson (1868) : un chevalier à cheval contemple un château fort dressé sur un rocher','50% 50%']};
+'salle-5e':['porte-5e.jpg','Gravure de Gustave Doré pour les Idylles du roi de Tennyson (1868) : un chevalier à cheval contemple un château fort dressé sur un rocher','50% 50%'],
+'bibliotheque':['porte-biblio.jpg','Gravure de Gustave Doré pour Don Quichotte (1863) : le chevalier lit dans son fauteuil, entouré des chevaliers, dames et monstres sortis de ses livres','50% 50%'],
+'atelier':['porte-scriptorium.jpg','Miniature du XVe siècle : le copiste Jean Miélot écrit à sa table, entouré de livres et de rouleaux','50% 50%'],
+'passage-secret':['porte-passage.jpg','Gravure de Piranèse, Les Prisons imaginaires (1761) : escaliers, passerelles et ponts suspendus qui se perdent dans l’ombre','50% 50%']};
 document.getElementById('grilleSalles').innerHTML=salles.map(s=>{const g=gravures[s[0]];return `<a class="vitrine" href="#${s[0]}"><div class="vis">${g?`<img src="${g[0]}" alt="${g[1]}" loading="lazy" style="object-position:${g[2]||'center'}">`:`<svg aria-hidden="true"><use href="#${s[1]}"/></svg>`}</div><div class="corps"><div class="n">${g?`<svg aria-hidden="true" class="mini"><use href="#${s[1]}"/></svg>`:''}${s[2]}</div><h3>${s[3]}</h3><p>${s[4]}</p></div></a>`}).join('');
 
 const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
