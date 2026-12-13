@@ -676,6 +676,26 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <footer>L’Herbier des mots · cabinet de curiosités littéraires · Français 6e et 5e</footer>
 
 <script>
+/* Envoi des scores vers le tableau de la professeure, commun aux jeux du Passage secret et des monstres */
+(function(){
+const URL_ENVOI='https://script.google.com/macros/s/AKfycbzfvD0uP5mCYshQBMVvAcDBVZDEBGTmt31bMiWA2XilPyAAfrFEuLssMkTJRpA2ZlKFoQ/exec';
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let n=0;
+window.formEnvoi=o=>{n++;const k='g'+n;return `<form class="envoi envoi-g" data-ep="${esc(o.epreuve)}" data-sc="${o.score}" data-sur="${o.sur}" data-det="${esc(o.detail||'')}"><p class="note"><b>Envoie ton score à la gardienne</b><br>Seule ta professeure verra ton résultat.</p><label for="pn${k}">Ton prénom et l’initiale de ton nom</label><input id="pn${k}" name="pn" maxlength="40" autocomplete="off" placeholder="ex. Léa M." required><label for="cl${k}">Ta classe</label><select id="cl${k}" name="cl" required><option value="">Choisis ta classe…</option><option>6e A</option><option>6e C</option><option>5e A</option></select><div class="btns"><button class="btn" type="submit">Envoyer mon score</button></div><p class="note etat" role="status"></p></form>`};
+document.addEventListener('submit',ev=>{
+ const f=ev.target;if(!f.classList||!f.classList.contains('envoi-g'))return;
+ ev.preventDefault();ev.stopPropagation();
+ const pn=f.elements.pn,cl=f.elements.cl,bt=f.querySelector('button'),et=f.querySelector('.etat');
+ const prenom=pn.value.trim(),classe=cl.value;
+ if(!prenom||!classe){et.textContent='Écris ton prénom et choisis ta classe.';return}
+ bt.disabled=true;et.textContent='Envoi en cours…';
+ fetch(URL_ENVOI,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({prenom,classe,epreuve:f.dataset.ep,score:+f.dataset.sc,sur:+f.dataset.sur,detail:f.dataset.det})})
+ .then(()=>{et.textContent='Ton score est bien arrivé chez la gardienne. Bravo !';pn.disabled=cl.disabled=true})
+ .catch(()=>{bt.disabled=false;et.textContent='L’envoi n’a pas marché. Vérifie ta connexion et réessaie.'});
+},true);
+})();
+</script>
+<script>
 {
 const salles=[
 ['salle-6e','i-lanterne','Vitrine n° 1','Salle des 6e',"Toutes les vitrines de l\'année des 6e."],
@@ -1399,7 +1419,7 @@ function vue(){
   if(S.ph)h+=`<div class="btns"><button class="btn" data-act="suiv">${S.i===S.its.length-1?'Voir mon résultat':'Phrase suivante'}</button></div>`;
  }else{
   const n=S.score,T=S.its.length;
-  const parfait=n===T;h=`<div class="res"><p class="sur" style="color:var(--prune)">Niveau ${S.niv+1} terminé</p>${parfait?`<div class="recomp">${pap(S.niv,150)}<p class="recomp-t">Tu as attrapé le papillon<br><b>${BADGE[S.niv]}</b></p></div>`:''}<p class="score">${n} / ${T}</p><h2>${n===T?'Chasseur d’élite : aucun verbe ne t’échappe !':n>=T-2?'Beau tableau de chasse ! Tu peux passer au niveau suivant.':'Relis l’astuce du chasseur, puis refais ce niveau.'}</h2><div class="btns" style="justify-content:center">${Object.keys(S.pap).length===5&&parfait?`<button class="btn" data-act="diplome">Recevoir mon diplôme</button>`:''}${S.niv<NIV.length-1&&n>=T-2?`<button class="btn" data-act="niv" data-k="${S.niv+1}">Niveau ${S.niv+2}</button>`:''}<button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="niv" data-k="${S.niv}">Refaire ce niveau</button><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="menu">Tous les niveaux</button></div></div>`;
+  const parfait=n===T;h=`<div class="res"><p class="sur" style="color:var(--prune)">Niveau ${S.niv+1} terminé</p>${parfait?`<div class="recomp">${pap(S.niv,150)}<p class="recomp-t">Tu as attrapé le papillon<br><b>${BADGE[S.niv]}</b></p></div>`:''}<p class="score">${n} / ${T}</p><h2>${n===T?'Chasseur d’élite : aucun verbe ne t’échappe !':n>=T-2?'Beau tableau de chasse ! Tu peux passer au niveau suivant.':'Relis l’astuce du chasseur, puis refais ce niveau.'}</h2><div class="btns" style="justify-content:center">${Object.keys(S.pap).length===5&&parfait?`<button class="btn" data-act="diplome">Recevoir mon diplôme</button>`:''}${S.niv<NIV.length-1&&n>=T-2?`<button class="btn" data-act="niv" data-k="${S.niv+1}">Niveau ${S.niv+2}</button>`:''}<button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="niv" data-k="${S.niv}">Refaire ce niveau</button><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="menu">Tous les niveaux</button></div>${formEnvoi({epreuve:'Chasseur de verbes · niveau '+(S.niv+1),score:n,sur:T,detail:parfait?'Papillon attrapé : '+BADGE[S.niv]:''})}</div>`;
  }
  jeu.innerHTML=h;
 }
@@ -1489,7 +1509,7 @@ function vue(){
    :`<div class="expl" role="status"><b>${rep?'Juste !':'Pas tout à fait.'}</b> ${q.s} ${q.rep[0]}${q.rep.length>1?` (ou : ${q.rep.slice(1).map(x=>q.s+' '+x).join(', ')})`:''}</div><div class="btns"><button class="btn" data-act="suivc">${S.i===NQ-1?'Voir mon résultat':'Verbe suivant'}</button></div>`);
  }else{
   const B=C[S.k],g=S.score>=SEUIL;
-  h=`<div class="res"><p class="sur" style="color:var(--prune)">Ceinture ${B.n.toLowerCase()}</p>${g?`<div class="recomp" style="margin:6px auto">${ceinture(B.c,170)}</div>`:''}<p class="score">${S.score} / ${NQ}</p><h2>${g?(S.k===C.length-1?'Ceinture noire ! Tu es Maître de la conjugaison.':`Bravo, tu gagnes la ceinture ${B.n.toLowerCase()} !`):`Il te faut ${SEUIL} bonnes réponses. Relis le « Je retiens » et retente ta chance !`}</h2><div class="btns" style="justify-content:center">${g&&S.k<C.length-1?`<button class="btn" data-act="ce" data-k="${S.k+1}">Ceinture ${C[S.k+1].n.toLowerCase()}</button>`:''}<button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="ce" data-k="${S.k}">Recommencer</button><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="menuc">Toutes les ceintures</button></div></div>`;
+  h=`<div class="res"><p class="sur" style="color:var(--prune)">Ceinture ${B.n.toLowerCase()}</p>${g?`<div class="recomp" style="margin:6px auto">${ceinture(B.c,170)}</div>`:''}<p class="score">${S.score} / ${NQ}</p><h2>${g?(S.k===C.length-1?'Ceinture noire ! Tu es Maître de la conjugaison.':`Bravo, tu gagnes la ceinture ${B.n.toLowerCase()} !`):`Il te faut ${SEUIL} bonnes réponses. Relis le « Je retiens » et retente ta chance !`}</h2><div class="btns" style="justify-content:center">${g&&S.k<C.length-1?`<button class="btn" data-act="ce" data-k="${S.k+1}">Ceinture ${C[S.k+1].n.toLowerCase()}</button>`:''}<button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="ce" data-k="${S.k}">Recommencer</button><button class="btn vide" style="color:var(--prune);border-color:var(--prune)" data-act="menuc">Toutes les ceintures</button></div>${formEnvoi({epreuve:'Ceinture '+B.n.toLowerCase(),score:S.score,sur:NQ,detail:g?'Ceinture obtenue':'Ceinture non obtenue (seuil '+SEUIL+')'})}</div>`;
  }
  jeu.innerHTML=h;
 }
@@ -1600,7 +1620,7 @@ function vue(){let h='';
  if(S.i<0)h=`<p class="cons">Pour chaque phrase, décide ce qui rend ce personnage monstrueux : son apparence, ses pouvoirs ou ses actes.</p><div class="btns"><button class="btn" data-act="go">Commencer</button></div>`;
  else if(S.i<S.Q.length){const [t,b]=S.Q[S.i];h=`<div class="barre" aria-hidden="true"><i style="width:${S.i/S.Q.length*100}%"></i></div><p class="sur" style="color:var(--prune)">Monstre ${S.i+1} sur ${S.Q.length}</p><p class="conj-q">${t}</p><p class="cons">Ce qui le rend monstrueux ici, c’est…</p><div class="choix ligne">${C.map((c,k)=>`<button data-act="q" data-k="${k}" class="${S.r===null?'':k===b?'bon':k===S.a?'faux':''}" ${S.r===null?'':'disabled'}>${c}</button>`).join('')}</div>`;
   if(S.r!==null)h+=`<div class="expl" role="status"><b>${S.r?'Bien vu !':'Pas tout à fait.'}</b> Ici, ce sont ${C[b]}.</div><div class="btns"><button class="btn" data-act="suiv">${S.i===S.Q.length-1?'Voir mon résultat':'Monstre suivant'}</button></div>`;}
- else h=`<div class="res"><p class="score">${S.sc} / ${S.Q.length}</p><h2>${S.sc===S.Q.length?'Tu es un vrai tératologue !':'Bien joué ! Recommence pour découvrir d’autres monstres.'}</h2><p class="cons">Et toi, qu’en penses-tu : le vrai monstre, est-ce celui qui fait peur ou celui qui fait le mal ?</p><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Rejouer</button></div></div>`;
+ else h=`<div class="res"><p class="score">${S.sc} / ${S.Q.length}</p><h2>${S.sc===S.Q.length?'Tu es un vrai tératologue !':'Bien joué ! Recommence pour découvrir d’autres monstres.'}</h2><p class="cons">Et toi, qu’en penses-tu : le vrai monstre, est-ce celui qui fait peur ou celui qui fait le mal ?</p><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Rejouer</button></div>${formEnvoi({epreuve:'6e · Monstres : classer les créatures',score:S.sc,sur:S.Q.length})}</div>`;
  jeu.innerHTML=h}
 jeu.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
  if(a==='go')S.i=0;else if(a==='rec'){neuf();S.i=0}else if(a==='suiv'){S.i++;S.r=null;S.a=null}
@@ -1623,7 +1643,7 @@ function vue(){let h='';
  if(S.i<0)h=`<p class="cons">8 questions : retrouve la famille à partir de sa définition ou de l’histoire de son nom.</p><div class="btns"><button class="btn" data-act="go">Je révise</button></div>`;
  else if(S.i<S.Q.length){const [t,b]=S.Q[S.i];h=`<div class="barre" aria-hidden="true"><i style="width:${S.i/S.Q.length*100}%"></i></div><p class="conj-q">${t}</p><div class="choix ligne">${F.map((c,k)=>`<button data-act="q" data-k="${k}" class="${S.r===null?'':k===b?'bon':k===S.a?'faux':''}" ${S.r===null?'':'disabled'}>${c}</button>`).join('')}</div>`;
   if(S.r!==null)h+=`<div class="expl" role="status"><b>${S.r?'Bravo !':'Pas tout à fait.'}</b> C’est la famille des ${F[b].replace('les ','')}.</div><div class="btns"><button class="btn" data-act="suiv">${S.i===S.Q.length-1?'Voir mon résultat':'Question suivante'}</button></div>`;}
- else h=`<div class="res"><p class="score">${S.sc} / ${S.Q.length}</p><h2>${S.sc===S.Q.length?'Tu connais les six familles sur le bout des griffes !':'Retourne les cartes pour relire, puis recommence.'}</h2><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Recommencer</button></div></div>`;
+ else h=`<div class="res"><p class="score">${S.sc} / ${S.Q.length}</p><h2>${S.sc===S.Q.length?'Tu connais les six familles sur le bout des griffes !':'Retourne les cartes pour relire, puis recommence.'}</h2><div class="btns" style="justify-content:center"><button class="btn" data-act="rec">Recommencer</button></div>${formEnvoi({epreuve:'6e · Monstres : les six familles',score:S.sc,sur:S.Q.length})}</div>`;
  jeu.innerHTML=h}
 jeu.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
  if(a==='go')S.i=0;else if(a==='rec'){neuf();S.i=0}else if(a==='suiv'){S.i++;S.r=null;S.a=null}
