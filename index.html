@@ -67,6 +67,24 @@ nav.salles a[aria-current]{color:var(--parch);border-color:var(--or)}
 .vitrine .n{font-family:"IM Fell English SC",serif;font-size:15px;letter-spacing:.12em;color:var(--or)}
 .vitrine h3{font-size:27px;margin:6px 0 8px}
 .vitrine p{margin:0;font-size:16px;color:var(--pale)}
+.etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.etagere{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.etagere>a{flex:0 0 72%;scroll-snap-align:start}}
+.cur{display:flex;flex-direction:column;text-decoration:none;color:var(--parch);background:var(--nuit2);border:1px solid var(--trait);transition:border-color .2s,transform .2s}
+.cur:hover,.cur:focus-visible{border-color:var(--or);transform:translateY(-3px)}
+.cur .vis{aspect-ratio:4/3;overflow:hidden;background:#15121F;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--trait)}
+.cur .vis img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.05)}
+.cur .vis svg{width:72px;height:72px;color:var(--or)}
+.cur .txt{padding:14px 16px 18px}
+.cur .lieu{font-family:"IM Fell English SC",serif;font-size:14px;letter-spacing:.1em;color:var(--or)}
+.cur h3{font-size:21px;margin:4px 0 6px;line-height:1.2}
+.cur .date{font-size:13.5px;font-style:italic;color:var(--gris)}
+.carnet{max-width:640px;margin:34px auto 0;background:var(--parch);color:var(--encre);padding:22px 26px;border:1px solid var(--or2);box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.carnet .sur{color:var(--prune);margin:0 0 10px;text-align:center}
+.carnet ul{list-style:none;margin:0;padding:0}
+.carnet li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px dashed #CFC2A6}
+.carnet li:first-child{border-top:0}
+.carnet .cl{flex:0 0 auto;font-family:"IM Fell English SC",serif;font-size:14px;letter-spacing:.08em;background:var(--prune);color:var(--parch);padding:2px 8px}
+.carnet a{color:var(--prune)}
 .etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid #3A3350}
 .etapes b{display:block;font-family:"IM Fell English",serif;font-weight:400;font-size:40px;color:var(--or)}
 .etapes p{margin:4px 0 0;color:var(--pale)}
@@ -334,6 +352,13 @@ footer{border-top:1px solid #3A3350;padding:28px 16px;text-align:center;font-siz
 <p class="mot">Bienvenue, jeune explorateur. Ce cabinet rassemble tout ce que nous découvrons ensemble en classe : les leçons, les exercices pour s'entraîner, et des lectures étranges et merveilleuses pour aller plus loin. Promène-toi de salle en salle, ouvre les vitrines, et n'aie pas peur de te perdre : c'est ainsi qu'on trouve les plus beaux trésors.</p>
 <p class="mot sign">La gardienne de l’Herbier</p>
 </div></div>
+
+<div class="wrap band" id="curiosites">
+<h2 class="titre-sec">Les dernières curiosités</h2>
+<p class="sous">Ce qui vient d’entrer dans le cabinet.</p>
+<div class="etagere" id="etagere"></div>
+<div class="carnet" id="carnet" hidden><p class="sur">Le carnet de la gardienne · à ne pas oublier</p><ul></ul></div>
+</div>
 
 <div class="wrap band" id="salles">
 <h2 class="titre-sec">Les salles du cabinet</h2>
@@ -705,6 +730,25 @@ const salles=[
 ['atelier','i-plume','Vitrine n° 5','Scriptorium','Plume, encre et imagination : on écrit ses propres histoires.'],
 ['passage-secret','i-cle','Vitrine n° 6','Passage secret','Des fiches méthode, pas à pas, pour avancer sans se perdre.'],
 ['salon','i-chandelier','Vitrine n° 7','Salon',"Pour les parents et les collègues : l'esprit du cabinet."]];
+/* NOUVEAUTÉS : ajouter une ligne en haut de la liste à chaque ajout (les 4 plus récentes s'affichent) */
+const nouveautes=[
+{date:'2026-12-13',lieu:'Passage secret',titre:'Dictées et règles de français en vidéo',lien:'#passage-secret',ico:'i-cle'},
+{date:'2026-12-13',lieu:'Collecteur de mots',titre:'Le coffre à synonymes et l’encyclopédie Vikidia',lien:'#herbier',ico:'i-fiole'},
+{date:'2026-12-06',lieu:'5e · Grammaire',titre:'L’épreuve du chevalier : relative ou conjonctive ?',lien:'#epreuve-phrase-5e',ico:'i-sablier'},
+{date:'2026-12-05',lieu:'6e · Littérature',titre:'Rencontrer des monstres',lien:'#monstres-6e',ico:'i-phalene'},
+{date:'2026-12-04',lieu:'6e · Conjugaison',titre:'L’imparfait : la leçon et l’entraînement',lien:'#imparfait-6e',ico:'i-plume'},
+{date:'2026-12-03',lieu:'5e · Littérature',titre:'Les Mille et Une Nuits',lien:'#mille-et-une-nuits',img:'nuits-sheherazade.jpg'}];
+/* CARNET : rappels de lectures et de dates ; chaque rappel disparaît tout seul le lendemain de sa date */
+const rappels=[
+{classe:'6e',texte:'Lire <i>Percy Jackson et le Voleur de foudre</i>',date:'2027-01-11',lien:'#bibliotheque'},
+{classe:'6e',texte:'Lire <i>25 métamorphoses d’Ovide</i>',date:'2027-01-31',quand:'avant février',lien:'#bibliotheque'}];
+{
+const mois=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const jour=d=>{const [a,m,j]=d.split('-').map(Number);return j+(j===1?'er':'')+' '+mois[m-1]};
+document.getElementById('etagere').innerHTML=nouveautes.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(n=>`<a class="cur" href="${n.lien}"><div class="vis">${n.img?`<img src="${n.img}" alt="" loading="lazy">`:`<svg aria-hidden="true"><use href="#${n.ico}"/></svg>`}</div><div class="txt"><div class="lieu">${n.lieu}</div><h3>${n.titre}</h3><div class="date">Ajouté le ${jour(n.date)}</div></div></a>`).join('');
+const auj=new Date().toISOString().slice(0,10),R=rappels.filter(r=>r.date>=auj).sort((a,b)=>a.date.localeCompare(b.date));
+if(R.length){const c=document.getElementById('carnet');c.hidden=false;c.querySelector('ul').innerHTML=R.map(r=>`<li><span class="cl">${r.classe}</span><span>${r.texte}, <b>${r.quand||'pour le '+jour(r.date)}</b>${r.lien?` · <a href="${r.lien}">voir le livre</a>`:''}</span></li>`).join('')}
+}
 document.getElementById('grilleSalles').innerHTML=salles.map(s=>`<a class="vitrine" href="#${s[0]}"><svg aria-hidden="true"><use href="#${s[1]}"/></svg><div class="n">${s[2]}</div><h3>${s[3]}</h3><p>${s[4]}</p></a>`).join('');
 
 const flamme=on=>`<svg viewBox="0 0 16 24" aria-hidden="true" class="fl ${on?'on':''}"><path d="M8 2c-4 6-4 10 0 13 4-3 4-7 0-13z"/><path d="M5 17h6v6H5z"/></svg>`;
